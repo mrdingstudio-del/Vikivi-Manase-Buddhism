@@ -2846,7 +2846,7 @@ function renderCompactBaZi(res) {
 /* -------------------- 5-Axis SVG Radar Chart (Wide 430x330 viewBox, Zero Clipping) -------------------- */
 function renderRadarChart(radar) {
   const isDark = document.documentElement.classList.contains('dark');
-  const cx = 215, cy = 166, maxR = 82;
+  const cx = 235, cy = 166, maxR = 82;
   const n = radar.length;
 
   const ptAt = (i, r) => {
@@ -2904,7 +2904,7 @@ function renderRadarChart(radar) {
   }).join('');
 
   document.getElementById('radarChartWrap').innerHTML = `
-    <svg viewBox="0 0 430 330" class="w-full h-auto block select-none overflow-visible">
+    <svg viewBox="0 0 470 330" class="w-full h-auto block select-none overflow-visible">
       ${rings}
       ${axes}
       <polygon points="${polyStr}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round" />
@@ -2936,18 +2936,18 @@ function renderBuddhistGuide(res) {
   `).join('');
 
   document.getElementById('overallAffinityBanner').innerHTML = `
-    <div class="p-4 sm:p-5 bg-zen-700 dark:bg-zen-900/90 text-white flex flex-col sm:flex-row sm:items-center gap-4">
-      <div class="flex items-center gap-4 shrink-0">
-        <div class="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex flex-col items-center justify-center">
+    <div class="p-5 sm:p-6 bg-zen-700 dark:bg-zen-900/90 text-white space-y-4">
+      <div class="flex items-center gap-4">
+        <div class="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex flex-col items-center justify-center shrink-0">
           <span class="font-serif text-3xl font-bold leading-none text-sandal-100">${guide.overallScore}</span>
           <span class="text-[11px] opacity-90 mt-1">Readiness</span>
         </div>
-        <div>
-          <div class="text-xs text-zen-100/85">Blends baseline conditioning &amp; current life cycle</div>
-          <div class="font-serif text-lg sm:text-xl font-bold text-white mt-0.5">${guide.overallEval.level}</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs sm:text-sm text-zen-100/85">Blends baseline conditioning &amp; current life cycle</div>
+          <div class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug mt-0.5">${guide.overallEval.level}</div>
         </div>
       </div>
-      <p class="text-sm sm:text-base text-zen-50/95 leading-7 sm:border-l sm:border-white/20 sm:pl-4">
+      <p class="text-sm sm:text-base text-zen-50/95 leading-7 pt-3.5 border-t border-white/15">
         ${guide.overallEval.note}
       </p>
     </div>
