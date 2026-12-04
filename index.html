@@ -503,8 +503,13 @@
         <div id="closingSpecialNote" class="p-4 sm:p-5 rounded-2xl border text-sm sm:text-base leading-7"></div>
       </section>
 
+      <!-- Subtle attribution line preserved in exported image (keeps export clean and ad-free) -->
+      <div class="text-center text-xs text-stone-400 dark:text-stone-500 pt-1 pb-2 tracking-wide">
+        Vikivi Manase · Four Pillars &amp; Buddhist Practice Guide · Designed by AlanLee
+      </div>
+
       <!-- ==================== Bottom Action Buttons ==================== -->
-      <div class="no-print space-y-3 pt-1 pb-8">
+      <div class="no-print space-y-3 pt-1 pb-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button type="button" id="saveImgBtn" onclick="exportLongImage()"
             class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-wider text-base shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all cursor-pointer">
@@ -522,8 +527,107 @@
       </div>
     </div>
 
-    <footer class="no-print text-center text-xs sm:text-sm text-stone-400 dark:text-stone-500 py-5">
-      Vikivi Manase · Four Pillars &amp; Buddhist Mind-Cultivation Guide · 100% Client-Side &amp; Private
+    <!-- ==================== About Vikivi Manase, Contact & Support (Always Hidden in Exports) ==================== -->
+    <section id="aboutSupportSection" class="no-print mt-8 soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-5 sm:p-6 space-y-5">
+      <!-- Header -->
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zen-50 dark:bg-zen-900/50 text-zen-700 dark:text-zen-200 border border-zen-200 dark:border-zen-800 text-xs font-semibold mb-2">
+            <span>☸</span>
+            <span>About &amp; Support</span>
+          </div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50">
+            About Vikivi Manase
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+            Designed &amp; maintained by <strong class="text-stone-700 dark:text-stone-200">AlanLee</strong> · 100% Free · Ad-Free · Privacy-First
+          </p>
+        </div>
+      </div>
+
+      <!-- Meaning of the Name -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-sandal-50/80 dark:bg-sandal-700/15 border border-sandal-200/80 dark:border-sandal-700/50 space-y-1.5">
+        <div class="font-serif text-sm sm:text-base font-bold text-sandal-700 dark:text-sandal-200 flex items-center gap-2">
+          <span>✦</span> Why the name "Vikivi Manase"?
+        </div>
+        <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+          <strong>Vikivi Manase</strong> originates from a traditional Buddhist mantra phrase pointing to dissolving the deep ego-clinging of the <em>seventh consciousness</em> (<em>manas</em>—the subtle self-grasping mind) so we can return to our uncluttered, original nature. That spirit guides this entire project: using Four Pillars (BaZi) not to cling to labels or fate, but as a clear mirror to see through our habits and come home to a steadier mind.
+        </p>
+      </div>
+
+      <!-- Two-Column Grid: Feedback & Consultations + Support -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Left Card: Feedback, Contact & Paid Consultations -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-ivory/75 dark:bg-stone-800/50 border border-warmborder dark:border-warmborder-dark flex flex-col justify-between gap-4">
+          <div class="space-y-3 text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
+            <div>
+              <h3 class="font-serif text-base font-bold text-stone-900 dark:text-stone-50 mb-1">
+                Feedback &amp; Personal Readings
+              </h3>
+              <p>
+                Have questions, spotted an issue, or want to share a suggestion for improving this tool? We genuinely welcome your thoughts.
+              </p>
+            </div>
+            <div class="pt-2.5 border-t border-warmborder/80 dark:border-warmborder-dark">
+              <p>
+                <strong class="text-stone-900 dark:text-stone-50">In-Depth BaZi Consultations:</strong> If you enjoy Four Pillars analysis and would like a comprehensive, personalized reading covering other areas of life (such as career, relationships, or multi-year timing), we also offer professional paid consultations. Feel free to email us to inquire.
+              </p>
+            </div>
+          </div>
+
+          <!-- Anti-Scraper Email Contact Bar -->
+          <div class="space-y-2 pt-1">
+            <div class="text-xs font-medium text-stone-500 dark:text-stone-400">Contact Email</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="authorEmailDisplay" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-xs sm:text-sm font-mono text-stone-800 dark:text-stone-100 select-all truncate">
+                Loading email...
+              </div>
+              <button type="button" onclick="copyAuthorEmail()"
+                class="px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark hover:bg-zen-50 dark:hover:bg-stone-700 text-xs font-semibold text-zen-700 dark:text-sandal-200 transition cursor-pointer">
+                Copy
+              </button>
+              <a id="authorEmailLink" href="#"
+                class="px-3 py-2 rounded-xl bg-zen-600 hover:bg-zen-700 text-white text-xs font-semibold transition">
+                Email Us
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Voluntary Support (Cup of Tea) -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-zen-50/65 dark:bg-zen-900/25 border border-zen-200/80 dark:border-zen-800/80 flex flex-col justify-between gap-4">
+          <div class="space-y-2 text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
+            <h3 class="font-serif text-base font-bold text-stone-900 dark:text-stone-50">
+              Support This Free Project
+            </h3>
+            <p>
+              This guide is 100% free, completely ad-free, and runs privately inside your browser with zero tracking.
+            </p>
+            <p>
+              If it brought you a moment of clarity or calm today, feel free to buy AlanLee a cup of tea to support its ongoing upkeep—never expected, always warmly appreciated.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <a href="https://ko-fi.com/loveralanlee" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99]">
+              <span>🍵</span>
+              <span>Buy a Cup of Tea on Ko-fi</span>
+            </a>
+            <div class="flex items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400 px-0.5">
+              <span>No Ko-fi account needed</span>
+              <a href="https://paypal.me/loveralanlee" target="_blank" rel="noopener noreferrer"
+                class="text-zen-700 dark:text-sandal-300 font-semibold hover:underline">
+                Or tip via PayPal.Me →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="no-print text-center text-xs sm:text-sm text-stone-400 dark:text-stone-500 py-6">
+      Vikivi Manase · Designed by AlanLee · 100% Client-Side &amp; Private
     </footer>
   </div>
 <script>
@@ -1431,6 +1535,7 @@ function initUI() {
   setGender(null);
   document.getElementById('exportContainer').classList.add('hidden');
   document.getElementById('topActionBar').classList.add('hidden');
+  initAuthorContact();
 }
 
 function populateDayOptions(preserveVal) {
@@ -3275,6 +3380,51 @@ function resetAll() {
 
   document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
   showToast('Form cleared—ready for a new chart');
+}
+
+/* ============================================================================
+ * 9. Anti-Scraper Author Email Initialization & Copy Helper
+ * ============================================================================ */
+
+function getAuthorEmail() {
+  const parts = ['loverlanalee', 'hotmail', 'com'];
+  return parts[0] + '@' + parts[1] + '.' + parts[2];
+}
+
+function initAuthorContact() {
+  const email = getAuthorEmail();
+  const displayEl = document.getElementById('authorEmailDisplay');
+  const linkEl = document.getElementById('authorEmailLink');
+  if (displayEl) displayEl.textContent = email;
+  if (linkEl) linkEl.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Vikivi Manase · Feedback / Consultation Inquiry');
+}
+
+function copyAuthorEmail() {
+  const email = getAuthorEmail();
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? 'Email copied: ' + email : 'Please select and copy the email manually');
+    } catch (e) {
+      showToast('Please select and copy the email manually');
+    }
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(email)
+      .then(() => showToast('Email copied: ' + email))
+      .catch(() => fallback());
+  } else {
+    fallback();
+  }
 }
 
 window.addEventListener('DOMContentLoaded', initUI);
