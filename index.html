@@ -1,0 +1,3283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikivi Manase · Four Pillars & Buddhist Mind-Cultivation Guide</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F4EE',
+            'ivory-dark': '#141318',
+            card: '#FFFFFF',
+            'card-dark': '#1E1C24',
+            warmborder: '#E5DDD0',
+            'warmborder-dark': '#322E3D',
+            zen: {
+              50: '#F3F6F3',
+              100: '#E3EBE4',
+              200: '#C7D6C8',
+              500: '#547360',
+              600: '#42604D',
+              700: '#334C3D',
+              800: '#25392D',
+              900: '#19261E'
+            },
+            sandal: {
+              50: '#FAF6EF',
+              100: '#F3E9D8',
+              200: '#E2CCA9',
+              400: '#C29B5F',
+              500: '#A98144',
+              600: '#8A6530',
+              700: '#6B4D23'
+            },
+            plum: {
+              50: '#F5F2F9',
+              100: '#EAE3F4',
+              200: '#D4C7E8',
+              500: '#6D5993',
+              600: '#5A477F',
+              700: '#453564',
+              800: '#34274D',
+              900: '#231A36'
+            },
+            wx: {
+              wood: '#287554',
+              fire: '#C24D33',
+              earth: '#AB7F2E',
+              metal: '#6E5F93',
+              water: '#2868A1'
+            }
+          },
+          fontFamily: {
+            serif: ['"Georgia"', '"Palatino Linotype"', '"Book Antiqua"', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Astronomical Solar Terms & Lunar Calendar Library (with fallback CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.6.12/lunar.min.js"
+    onerror="var s=document.createElement('script');s.src='https://unpkg.com/lunar-javascript@1.6.12/lunar.min.js';document.head.appendChild(s);"></script>
+  <!-- Image Export Library (with fallback CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+    onerror="var s=document.createElement('script');s.src='https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s);"></script>
+
+  <style>
+    html { font-size: 16px; }
+    html.elder-mode { font-size: 19px; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(138, 101, 48, 0.28); border-radius: 999px; }
+
+    .soft-card {
+      box-shadow: 0 3px 16px rgba(57, 45, 32, 0.05);
+    }
+    .dark .soft-card {
+      box-shadow: 0 3px 18px rgba(0, 0, 0, 0.34);
+    }
+
+    /* Distinct dashed visual style for general Dharma notes (not personal chart output) */
+    .tips-card {
+      border: 2px dashed rgba(169, 129, 68, 0.48);
+      background-image: linear-gradient(135deg, rgba(250, 246, 239, 0.96), rgba(243, 246, 243, 0.88));
+    }
+    .dark .tips-card {
+      border: 2px dashed rgba(194, 155, 95, 0.38);
+      background-image: linear-gradient(135deg, rgba(35, 31, 42, 0.92), rgba(25, 38, 30, 0.55));
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="bg-ivory dark:bg-ivory-dark text-stone-800 dark:text-stone-100 font-sans antialiased min-h-screen transition-colors duration-300 text-base leading-relaxed">
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-zen-700 dark:bg-sandal-600 text-white text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300 max-w-[92vw] text-center"></div>
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-5 sm:py-8">
+
+    <!-- ==================== Header (Large Text + Theme Toggle) ==================== -->
+    <header class="relative text-center mb-6 sm:mb-8 pt-12 sm:pt-2">
+      <div class="no-print absolute right-0 top-0 flex items-center gap-2">
+        <button id="fontToggleBtn" type="button" onclick="toggleElderFont()" aria-label="Toggle large text mode"
+          class="h-10 px-3 rounded-full bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-sm flex items-center gap-1.5 text-xs font-semibold text-zen-700 dark:text-sandal-200 hover:bg-zen-50 dark:hover:bg-stone-800 active:scale-95 transition cursor-pointer">
+          <span class="text-sm leading-none">A+</span>
+          <span id="fontToggleLabel">Large Text</span>
+        </button>
+        <button id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Toggle dark or light mode"
+          class="w-10 h-10 rounded-full bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-sm flex items-center justify-center text-sandal-600 dark:text-sandal-400 hover:scale-105 active:scale-95 transition cursor-pointer">
+          <span id="themeIcon" class="text-lg leading-none">☾</span>
+        </button>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-sandal-50 dark:bg-sandal-700/25 text-sandal-700 dark:text-sandal-200 border border-sandal-200 dark:border-sandal-700/60 text-xs sm:text-sm tracking-wide mb-3">
+        <span>Self-Inquiry</span>
+        <span>·</span>
+        <span>Theravāda · Mahāyāna · Vajrayāna</span>
+      </div>
+
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
+        Four Pillars &amp; Buddhist Practice Guide
+      </h1>
+      <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 mt-2 max-w-2xl mx-auto">
+        Understand your baseline mental habits and find a practical, down-to-earth doorway into Buddhist mind-training.
+      </p>
+    </header>
+
+    <!-- Offline calendar library warning -->
+    <div id="libErrorBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-sm">
+      ⚠️ The astronomical calendar library is still loading or blocked offline. Please check your internet connection and refresh the page.
+    </div>
+
+    <!-- ==================== Intro Note (General Guide Context) ==================== -->
+    <section class="tips-card mb-6 rounded-3xl overflow-hidden">
+      <button type="button" onclick="toggleIntroGuide()"
+        class="w-full px-4 sm:px-6 py-4 flex items-center justify-between gap-2 text-left hover:bg-sandal-100/40 dark:hover:bg-stone-800/40 transition cursor-pointer">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full bg-sandal-600 text-white text-xs font-semibold">💡 How This Works</span>
+          <span class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">Why use a Four Pillars (BaZi) chart to explore Buddhist practice?</span>
+        </div>
+        <span class="text-xs sm:text-sm text-sandal-700 dark:text-sandal-200 flex items-center gap-1 shrink-0 font-medium">
+          <span id="introToggleLabel">Hide</span>
+          <span id="introArrowIcon" class="transition-transform rotate-180 inline-block">▼</span>
+        </span>
+      </button>
+      <div id="introGuideBody" class="px-4 sm:px-6 pb-5 pt-2 border-t border-dashed border-sandal-300/70 dark:border-sandal-700/50 space-y-2.5 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+        <p><strong class="text-stone-900 dark:text-stone-50">1. A mirror of temperament, not fatalism:</strong> In East Asian wisdom traditions, Daoist cosmology (like Four Pillars / BaZi) and Buddhist psychology have conversed for centuries. Here, your chart is used strictly as a mirror for your natural strengths, blind spots, and life rhythm—never as a fixed destiny.</p>
+        <p><strong class="text-stone-900 dark:text-stone-50">2. A "karmic snapshot," not past-life storytelling:</strong> No birth chart can tell you "who you were in a past life." From the viewpoint of Buddhist psychology (Yogācāra), it functions more like a <strong>karmic snapshot at birth</strong>—reflecting the deep emotional habits and conditioning you arrived with, all of which can be transformed through present awareness.</p>
+        <p><strong class="text-stone-900 dark:text-stone-50">3. Training the mind, not superstition:</strong> Authentic Buddhism is not about worshipping external deities for favors. It is practical training for seeing clearly and living with steadiness. This guide explores <strong>Theravāda, Mahāyāna, and Vajrayāna</strong> side by side to help you find the path of least resistance.</p>
+      </div>
+    </section>
+
+    <!-- ==================== Input Form Card ==================== -->
+    <section id="inputSection" class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6 mb-6">
+
+      <!-- Calendar Type Toggle (Default: Gregorian / Solar) -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <button type="button" id="tabSolar" onclick="setCalendarType('solar')"
+          class="py-3 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer">
+          Gregorian (Solar)
+        </button>
+        <button type="button" id="tabLunar" onclick="setCalendarType('lunar')"
+          class="py-3 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer">
+          Chinese Lunar
+        </button>
+      </div>
+
+      <!-- Date & Time Inputs -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-4">
+        <div>
+          <label for="inputYear" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">Birth Year <span class="text-rose-500">*</span></label>
+          <select id="inputYear" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div>
+          <label for="inputMonth" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">Month <span class="text-rose-500">*</span></label>
+          <select id="inputMonth" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div>
+          <label for="inputDay" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">Day <span class="text-rose-500">*</span></label>
+          <select id="inputDay" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div>
+          <label for="inputHour" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">Hour (00–23) <span class="text-rose-500">*</span></label>
+          <select id="inputHour" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <label for="inputMinute" class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">Minute (00–59) <span class="text-rose-500">*</span></label>
+          <select id="inputMinute" onchange="onDateInputChange()"
+            class="w-full px-3 py-2.5 rounded-xl bg-ivory/75 dark:bg-stone-800/70 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+        </div>
+      </div>
+
+      <!-- Lunar Leap Month Row -->
+      <div id="leapMonthRow" class="hidden mb-4 flex flex-wrap items-center gap-2 text-sm text-stone-700 dark:text-stone-200 bg-zen-50 dark:bg-zen-900/30 px-4 py-3 rounded-xl border border-zen-200 dark:border-zen-800">
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="inputIsLeap" onchange="onDateInputChange()" class="w-4 h-4 accent-zen-600 rounded" />
+          <span>This is a Chinese leap month</span>
+        </label>
+        <span id="leapHintText" class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 ml-auto">Select a lunar year first</span>
+      </div>
+
+      <!-- Birth Location: Clean Two-Mode Toggle (World Capitals vs Manual Coordinates) -->
+      <div class="mb-4 p-4 rounded-2xl bg-ivory/65 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="text-xs sm:text-sm font-semibold text-stone-700 dark:text-stone-200">
+            Birth Location (for Global True Solar Time) <span class="text-rose-500">*</span>
+          </label>
+          <div class="inline-flex rounded-xl bg-card dark:bg-card-dark p-1 border border-warmborder dark:border-warmborder-dark shadow-sm">
+            <button type="button" id="locModeCapitalBtn" onclick="setLocationMode('capital')"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+              World Capitals
+            </button>
+            <button type="button" id="locModeCustomBtn" onclick="setLocationMode('custom')"
+              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+              Custom Coordinates
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode A: World Capitals Search -->
+        <div id="capitalModePanel" class="space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-7 relative" id="cityPickerWrap">
+              <div class="relative">
+                <input type="text" id="inputCitySearch" autocomplete="off"
+                  placeholder="Search any country or capital (e.g., London, Tokyo, Washington, Canberra)"
+                  onfocus="openCityDropdown()" oninput="onCitySearchInput()"
+                  class="w-full pl-3.5 pr-9 py-2.5 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+                <button type="button" id="clearCityBtn" onclick="clearCitySelection()" aria-label="Clear selected capital"
+                  class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-stone-200/80 dark:bg-stone-700 text-stone-600 dark:text-stone-200 text-sm leading-none flex items-center justify-center hover:bg-stone-300 dark:hover:bg-stone-600 cursor-pointer">×</button>
+              </div>
+              <input type="hidden" id="inputCity" value="" />
+              <div id="cityDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 z-40 max-h-64 overflow-y-auto rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-xl divide-y divide-warmborder/60 dark:divide-warmborder-dark/70"></div>
+            </div>
+            <div class="sm:col-span-5 flex items-center">
+              <div id="selectedLngInfo" class="w-full px-3.5 py-2.5 rounded-xl bg-white/75 dark:bg-card-dark/70 border border-warmborder/80 dark:border-warmborder-dark text-xs sm:text-sm text-stone-500 dark:text-stone-400 truncate">
+                Select a capital to match longitude &amp; timezone
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed flex items-start gap-1.5">
+            <span class="shrink-0">🌏</span>
+            <span>Presets cover <strong>world national capitals only</strong>. Born in another city or town? Click
+              <button type="button" onclick="setLocationMode('custom')" class="text-zen-700 dark:text-sandal-300 underline font-semibold hover:opacity-80 cursor-pointer">Custom Coordinates</button>
+              to enter your birthplace latitude and longitude directly.
+            </span>
+          </p>
+        </div>
+
+        <!-- Mode B: Custom Global Coordinates -->
+        <div id="customModePanel" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="inputLongitude" class="block text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 mb-1">Longitude (-180° to +180°) <span class="text-rose-500">*</span></label>
+              <input type="number" id="inputLongitude" step="0.01" min="-180" max="180" placeholder="East +, West − (e.g., -74.01)"
+                oninput="onCustomLngInput()"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-sm focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+            </div>
+            <div>
+              <label for="inputLatitude" class="block text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 mb-1">Latitude (-90° to +90°)</label>
+              <input type="number" id="inputLatitude" step="0.01" min="-90" max="90" placeholder="North +, South − (e.g., 40.71)"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-sm focus:outline-none focus:ring-2 focus:ring-zen-600/35" />
+            </div>
+            <div>
+              <label for="inputTzOffset" class="block text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 mb-1">Standard Timezone (Auto-estimated)</label>
+              <select id="inputTzOffset" onchange="APP_STATE.tzManuallySet = true; onCustomLngInput();"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-sm focus:outline-none focus:ring-2 focus:ring-zen-600/35"></select>
+            </div>
+          </div>
+          <p class="text-xs text-stone-500 dark:text-stone-400">
+            Examples: New York <code>-74.01, 40.71</code> · Los Angeles <code>-118.24, 34.05</code> · Sydney <code>151.21, -33.87</code> · Vancouver <code>-123.12, 49.28</code> · Zurich <code>8.54, 47.37</code>
+          </p>
+        </div>
+
+        <!-- Global Daylight Saving Time (DST) Checkbox (Applies cleanly to both modes) -->
+        <div class="pt-2 border-t border-warmborder/70 dark:border-warmborder-dark flex flex-wrap items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs sm:text-sm text-stone-700 dark:text-stone-200 font-medium">
+            <input type="checkbox" id="inputDst" class="w-4 h-4 accent-zen-600 rounded" />
+            <span>Daylight Saving Time (Summer Time) was active at birth (−1 hour)</span>
+          </label>
+          <span class="text-xs text-stone-500 dark:text-stone-400">Leave unchecked if unsure or not observed</span>
+        </div>
+      </div>
+
+      <!-- Gender (Early/Late Zi Hour 23:00 rule is handled automatically under the hood) -->
+      <div class="mb-5">
+        <label class="block text-xs sm:text-sm font-medium text-stone-600 dark:text-stone-300 mb-1.5">Gender (used to calculate 10-year life-cycle timing) <span class="text-rose-500">*</span></label>
+        <div class="grid grid-cols-2 gap-3 max-w-md">
+          <button type="button" id="btnMale" onclick="setGender('male')"
+            class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer">Male</button>
+          <button type="button" id="btnFemale" onclick="setGender('female')"
+            class="py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer">Female</button>
+        </div>
+      </div>
+
+      <!-- Form Error Banner -->
+      <div id="formErrorMsg" class="hidden mb-4 px-4 py-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-sm"></div>
+
+      <!-- Submit & Reset Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <button type="button" onclick="runCalculation()"
+          class="sm:col-span-9 py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-wider text-base sm:text-lg shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all cursor-pointer">
+          Generate My Mind-Cultivation Guide
+        </button>
+        <button type="button" onclick="resetAll()"
+          class="sm:col-span-3 py-3.5 rounded-2xl bg-ivory dark:bg-stone-800 border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-stone-200/60 dark:hover:bg-stone-700 text-sm sm:text-base font-medium transition cursor-pointer">
+          Reset
+        </button>
+      </div>
+
+      <p id="emptyGuideHint" class="mt-3 text-center text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+        100% private: all calculations run locally in your browser. Nothing is uploaded or stored.
+      </p>
+    </section>
+
+    <!-- ==================== Top Action Bar (Visible After Calculation) ==================== -->
+    <div id="topActionBar" class="no-print hidden flex flex-wrap items-center justify-between gap-2.5 mb-5 px-1">
+      <div class="text-sm text-stone-600 dark:text-stone-300 font-medium">Your personal practice guide is ready</div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="exportLongImage()"
+          class="px-4 py-2 rounded-xl bg-zen-600 hover:bg-zen-700 text-white text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer">
+          Save as Image
+        </button>
+        <button type="button" onclick="copyBriefReport()"
+          class="px-4 py-2 rounded-xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-zen-700 dark:text-sandal-200 hover:bg-zen-50 dark:hover:bg-zen-900/30 text-xs sm:text-sm font-medium transition cursor-pointer">
+          Copy Text Summary
+        </button>
+        <button type="button" onclick="resetAll()"
+          class="px-3.5 py-2 rounded-xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800 text-xs sm:text-sm transition cursor-pointer">
+          New Chart
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== Results Container ==================== -->
+    <div id="exportContainer" class="space-y-7 hidden">
+
+      <!-- ==================== Section 1: Four Pillars Snapshot & Contemplative Indicators ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-sandal-500">◈</span> Your Four Pillars Birth Snapshot
+          </h2>
+          <span id="metaBadge" class="text-xs sm:text-sm px-3 py-1 rounded-full bg-sandal-50 dark:bg-sandal-700/25 text-sandal-700 dark:text-sandal-200 border border-sandal-200/80 dark:border-sandal-700/60 font-medium"></span>
+        </div>
+
+        <div id="jieQiWarningBox" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-sm text-amber-900 dark:text-amber-200 leading-relaxed"></div>
+
+        <div id="compactPillarsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-4"></div>
+
+        <div id="compactBaziSummary" class="p-4 rounded-2xl bg-ivory/80 dark:bg-stone-800/55 border border-warmborder/80 dark:border-warmborder-dark space-y-3.5"></div>
+      </section>
+
+      <!-- ==================== Section 2: Spiritual Readiness, 5-Axis Profile & Deep Habits ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> Present Disposition &amp; Practice Readiness
+          </h2>
+          <span id="rootTierBadge" class="text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full"></span>
+        </div>
+
+        <!-- Top Hero Banner: Score + Core Takeaway + Key Age Windows -->
+        <div id="overallAffinityBanner" class="mb-6 rounded-2xl overflow-hidden border border-zen-200 dark:border-zen-800/80 bg-gradient-to-br from-zen-50/90 via-ivory/80 to-sandal-50/90 dark:from-zen-900/40 dark:via-stone-800/60 dark:to-sandal-700/20"></div>
+
+        <!-- Two-Column Layout: Radar Chart Left + Actionable Insights Right -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <div class="md:col-span-5 p-4 rounded-2xl bg-ivory/75 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark flex flex-col items-center">
+            <div class="text-sm font-bold text-stone-800 dark:text-stone-100 mb-1">5-Dimension Contemplative Profile</div>
+            <div id="radarChartWrap" class="w-full max-w-[390px]"></div>
+
+            <div id="radarTopPills" class="w-full mt-3 pt-3 border-t border-warmborder/80 dark:border-warmborder-dark"></div>
+
+            <button type="button" onclick="toggleDimLegend()"
+              class="no-print mt-3 text-xs sm:text-sm font-medium text-zen-700 dark:text-sandal-300 hover:underline flex items-center gap-1 cursor-pointer">
+              <span id="dimLegendBtnText">What do all 5 dimensions mean?</span>
+              <span id="dimLegendArrow" class="inline-block transition-transform">▼</span>
+            </button>
+            <div id="dimLegendBox" class="hidden mt-3 pt-3 border-t border-warmborder/70 dark:border-warmborder-dark w-full space-y-2 text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed text-left"></div>
+          </div>
+
+          <div id="rootInsightWrap" class="md:col-span-7 space-y-4"></div>
+        </div>
+
+        <div id="meritFirstSpotlight" class="hidden mt-5 p-4 sm:p-5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border-l-4 border-amber-500 text-sm sm:text-base text-stone-800 dark:text-stone-100 leading-relaxed"></div>
+      </section>
+
+      <!-- ==================== Section 3: Three Major Buddhist Traditions (Parallel, Non-Hierarchical) ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="mb-3">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> Entry Paths Across the Three Buddhist Traditions
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 mt-1.5 leading-relaxed">
+            Depending on where you live, different temples, meditation centers, and teachers may be easier to reach. Below is a tailored entry point within each of the three major traditions—<strong>Theravāda, Mahāyāna, and Vajrayāna</strong>—so you can begin comfortably wherever you have access.
+          </p>
+        </div>
+
+        <div id="threeTraditionsCardsWrap" class="space-y-4 mb-5"></div>
+
+        <div id="startWayWrap" class="mb-6 p-4 sm:p-5 rounded-2xl bg-zen-50/85 dark:bg-zen-900/35 border-l-4 border-zen-600 dark:border-sandal-400"></div>
+
+        <!-- General Dharma Basics Note -->
+        <div class="tips-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-sandal-600 text-white text-xs font-semibold">💡 Dharma Basics</span>
+              <h3 class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">Why do Theravāda, Mahāyāna, and Vajrayāna look so different?</h3>
+            </div>
+            <span class="text-xs text-sandal-700 dark:text-sandal-300">General Context · Not Personal Chart Output</span>
+          </div>
+
+          <div class="space-y-2.5 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+            <p>In Buddhism, no tradition is "higher" or "better" than another. Just as a skilled physician prescribes different medicine for different temperaments, the Buddha taught through <strong>skillful means</strong> (<em>upāya</em>). As these teachings traveled across Asia, each region shaped their outward expression:</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-stone-900 dark:text-stone-50">Theravāda:</strong> Preserved the spare, direct style of early Indian and Southeast Asian monastic life, emphasizing ethical clarity, mindfulness of breathing, and firsthand insight.</li>
+              <li><strong class="text-stone-900 dark:text-stone-50">Vajrayāna (Tibetan):</strong> Absorbed rich artistic symbolism and contemplative imagery from the Himalayan plateau (including elements of indigenous Bön culture), using structured visualization, mantra, and analytical debate.</li>
+              <li><strong class="text-stone-900 dark:text-stone-50">Mahāyāna (East Asian):</strong> Blended deeply with Daoist naturalness and Confucian ethics in China, giving rise to Chan/Zen, Pure Land, Yogācāra, and Esoteric traditions deeply woven into everyday life.</li>
+            </ul>
+            <p class="font-medium text-stone-900 dark:text-stone-50 pt-1">
+              Beneath these cultural differences lies one shared core. Any teaching that points directly to your own mind and aligns with the <strong>Three Dharma Seals</strong>—<em>everything is impermanent, nothing exists as a fixed isolated "self," and genuine peace is possible</em>—is authentic Dharma.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== Section 4: Curated Texts & Trusted Teachers ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> Recommended Texts &amp; Guided Talks
+          </h2>
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 mt-1.5 leading-relaxed">
+            Curated separately for <strong>Theravāda, Mahāyāna, and Vajrayāna</strong>. There is no need to read them all—pick one book that feels accessible right now and take your time with it.
+          </p>
+        </div>
+
+        <!-- Study Tip Card -->
+        <div class="tips-card rounded-2xl p-4 sm:p-5 mb-5 space-y-2 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-zen-700 text-white text-xs font-semibold">💡 Study Tip</span>
+              <span class="font-serif font-bold text-stone-900 dark:text-stone-50">Why pair classical texts with a good teacher?</span>
+            </div>
+            <span class="text-xs text-sandal-700 dark:text-sandal-300">General Reading Advice</span>
+          </div>
+          <p>An old Buddhist saying goes: <strong>"Without a guide to explain the Dharma, even a sharp intellect can miss its meaning."</strong> Ancient sutras are dense and poetic; reading them alongside video talks, podcasts, or plain-English commentaries from respected teachers helps bring the words alive and prevents dry over-intellectualizing.</p>
+          <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 pt-1 border-t border-dashed border-sandal-300/70 dark:border-sandal-700/50">
+            * Note: Because our database is necessarily limited, the teachers listed below are only a small sample of authentic voices. Feel free to search YouTube, podcasts, or local meditation centers to discover other well-grounded teachers who resonate with you.
+          </p>
+        </div>
+
+        <div id="scripturesByTraditionWrap" class="space-y-5"></div>
+      </section>
+
+      <!-- ==================== Section 5: Everyday Mind-Training Practices ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> Bringing Practice Into Everyday Life
+          </h2>
+          <span class="text-xs sm:text-sm px-3 py-1 rounded-full bg-zen-50 dark:bg-zen-900/50 text-zen-700 dark:text-zen-200 border border-zen-200 dark:border-zen-800">No rigid streaks · Keep it natural</span>
+        </div>
+
+        <div id="dailyPracticeWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== Section 6: Closing Note (Universal) ==================== -->
+      <section class="tips-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full bg-sandal-600 text-white text-xs font-semibold">📌 Closing Note</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50">A Perspective to Carry Forward</h2>
+          </div>
+          <span class="text-xs text-sandal-700 dark:text-sandal-300">For Every Reader · Not Personal Chart Output</span>
+        </div>
+
+        <div class="space-y-3 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+          <p>In Buddhist practice, there is a simple rule of thumb: <strong>the best method is the one that fits who you are right now and feels sustainable without forcing it.</strong> The lineages, books, and suggestions above are not labels meant to box you in—they are simply a starting map designed to reduce friction.</p>
+          <p>Genuine practice does not require retreating to a mountaintop or performing rituals for good luck. It happens right in the middle of ordinary life, whenever you pause before reacting, soften a stubborn habit, or offer someone quiet kindness. A birth chart only shows the starting terrain you arrived on; every thoughtful choice you make today quietly reshapes the road ahead.</p>
+        </div>
+
+        <div id="closingSpecialNote" class="p-4 sm:p-5 rounded-2xl border text-sm sm:text-base leading-7"></div>
+      </section>
+
+      <!-- ==================== Bottom Action Buttons ==================== -->
+      <div class="no-print space-y-3 pt-1 pb-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="saveImgBtn" onclick="exportLongImage()"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-wider text-base shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all cursor-pointer">
+            Save Guide as Image
+          </button>
+          <button type="button" onclick="copyBriefReport()"
+            class="w-full py-3.5 rounded-2xl bg-sandal-50 dark:bg-sandal-700/25 hover:bg-sandal-100 dark:hover:bg-sandal-700/40 border border-sandal-200 dark:border-sandal-700 text-stone-800 dark:text-sandal-100 font-semibold tracking-wider text-base active:scale-[0.99] transition-all cursor-pointer">
+            Copy Text Summary
+          </button>
+        </div>
+        <button type="button" onclick="resetAll()"
+          class="w-full py-3 rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-ivory dark:hover:bg-stone-800 text-sm sm:text-base font-medium transition cursor-pointer">
+          Reset &amp; Explore Another Chart
+        </button>
+      </div>
+    </div>
+
+    <footer class="no-print text-center text-xs sm:text-sm text-stone-400 dark:text-stone-500 py-5">
+      Vikivi Manase · Four Pillars &amp; Buddhist Mind-Cultivation Guide · 100% Client-Side &amp; Private
+    </footer>
+  </div>
+<script>
+/* ============================================================================
+ * 1. Astronomical Constants, English BaZi Mappings & World Capitals Database
+ * ============================================================================ */
+
+const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+const STEMS_EN = [
+  'Yang Wood (Jia)', 'Yin Wood (Yi)', 'Yang Fire (Bing)', 'Yin Fire (Ding)', 'Yang Earth (Wu)',
+  'Yin Earth (Ji)', 'Yang Metal (Geng)', 'Yin Metal (Xin)', 'Yang Water (Ren)', 'Yin Water (Gui)'
+];
+const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+const BRANCHES_EN = [
+  'Rat (Zi)', 'Ox (Chou)', 'Tiger (Yin)', 'Rabbit (Mao)', 'Dragon (Chen)', 'Snake (Si)',
+  'Horse (Wu)', 'Goat (Wei)', 'Monkey (Shen)', 'Rooster (You)', 'Dog (Xu)', 'Pig (Hai)'
+];
+const ZODIACS_EN = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+const STEM_WX = ['Wood', 'Wood', 'Fire', 'Fire', 'Earth', 'Earth', 'Metal', 'Metal', 'Water', 'Water'];
+const BRANCH_WX = ['Water', 'Earth', 'Wood', 'Wood', 'Earth', 'Fire', 'Fire', 'Earth', 'Metal', 'Metal', 'Earth', 'Water'];
+const WX_ORDER = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+const WX_IDX = { 'Wood': 0, 'Fire': 1, 'Earth': 2, 'Metal': 3, 'Water': 4 };
+
+const WX_COLOR_CLASS = {
+  'Wood': 'text-wx-wood', 'Fire': 'text-wx-fire', 'Earth': 'text-wx-earth', 'Metal': 'text-wx-metal', 'Water': 'text-wx-water'
+};
+
+const TENGOD_EN = {
+  '日主': 'Day Master (Self)',
+  '比肩': 'Companion',
+  '劫財': 'Challenger',
+  '食神': 'Creative Flow',
+  '傷官': 'Independent Spark',
+  '正財': 'Steady Resources',
+  '偏財': 'Dynamic Resources',
+  '正官': 'Structure & Duty',
+  '七殺': 'Bold Drive',
+  '正印': 'Nurturing Support',
+  '偏印': 'Deep Intuition'
+};
+
+const HIDDEN_STEMS = {
+  '子': ['癸'],
+  '丑': ['己', '癸', '辛'],
+  '寅': ['甲', '丙', '戊'],
+  '卯': ['乙'],
+  '辰': ['戊', '乙', '癸'],
+  '巳': ['丙', '戊', '庚'],
+  '午': ['丁', '己'],
+  '未': ['己', '丁', '乙'],
+  '申': ['庚', '壬', '戊'],
+  '酉': ['辛'],
+  '戌': ['戊', '辛', '丁'],
+  '亥': ['壬', '甲']
+};
+
+const CHANGSHENG_NAMES = ['長生', '沐浴', '冠帶', '臨官', '帝旺', '衰', '病', '死', '墓', '絕', '胎', '養'];
+const CHANGSHENG_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];
+
+const NAYIN_30 = [
+  'Sea Gold', 'Furnace Fire', 'Great Forest Wood', 'Roadside Earth', 'Sword Metal',
+  'Mountain Top Fire', 'Stream Water', 'City Wall Earth', 'White Wax Metal', 'Willow Wood',
+  'Spring Water', 'Rooftop Earth', 'Thunderbolt Fire', 'Pine & Cypress Wood', 'Flowing River Water',
+  'Sand Gold', 'Foothill Fire', 'Plains Wood', 'Wall Earth', 'Gold Foil Metal',
+  'Lamp Fire', 'Celestial River Water', 'Highway Earth', 'Hairpin Metal', 'Mulberry Wood',
+  'Great Stream Water', 'Desert Earth', 'Heavenly Fire', 'Pomegranate Wood', 'Ocean Water'
+];
+const NAYIN_WX_30 = [
+  'Metal', 'Fire', 'Wood', 'Earth', 'Metal',
+  'Fire', 'Water', 'Earth', 'Metal', 'Wood',
+  'Water', 'Earth', 'Fire', 'Wood', 'Water',
+  'Metal', 'Fire', 'Wood', 'Earth', 'Metal',
+  'Fire', 'Water', 'Earth', 'Metal', 'Wood',
+  'Water', 'Earth', 'Fire', 'Wood', 'Water'
+];
+
+// Normalize lunar-javascript Solar Term keys (handles both Chinese & English keys)
+const JIE_KEY_NORM = {
+  '小寒': 'Slight Cold (Xiao Han)', 'XIAO_HAN': 'Slight Cold (Xiao Han)',
+  '立春': 'Start of Spring (Li Chun)', 'LI_CHUN': 'Start of Spring (Li Chun)',
+  '惊蛰': 'Awakening of Insects (Jing Zhe)', '驚蟄': 'Awakening of Insects (Jing Zhe)', 'JING_ZHE': 'Awakening of Insects (Jing Zhe)',
+  '清明': 'Clear & Bright (Qing Ming)', 'QING_MING': 'Clear & Bright (Qing Ming)',
+  '立夏': 'Start of Summer (Li Xia)', 'LI_XIA': 'Start of Summer (Li Xia)',
+  '芒种': 'Grain in Ear (Mang Zhong)', '芒種': 'Grain in Ear (Mang Zhong)', 'MANG_ZHONG': 'Grain in Ear (Mang Zhong)',
+  '小暑': 'Slight Heat (Xiao Shu)', 'XIAO_SHU': 'Slight Heat (Xiao Shu)',
+  '立秋': 'Start of Autumn (Li Qiu)', 'LI_QIU': 'Start of Autumn (Li Qiu)',
+  '白露': 'White Dew (Bai Lu)', 'BAI_LU': 'White Dew (Bai Lu)',
+  '寒露': 'Cold Dew (Han Lu)', 'HAN_LU': 'Cold Dew (Han Lu)',
+  '立冬': 'Start of Winter (Li Dong)', 'LI_DONG': 'Start of Winter (Li Dong)',
+  '大雪': 'Major Snow (Da Xue)', 'DA_XUE': 'Major Snow (Da Xue)'
+};
+const JIE_TO_MONTH_ZHI = {
+  'Slight Cold (Xiao Han)': 1, 'Start of Spring (Li Chun)': 2, 'Awakening of Insects (Jing Zhe)': 3,
+  'Clear & Bright (Qing Ming)': 4, 'Start of Summer (Li Xia)': 5, 'Grain in Ear (Mang Zhong)': 6,
+  'Slight Heat (Xiao Shu)': 7, 'Start of Autumn (Li Qiu)': 8, 'White Dew (Bai Lu)': 9,
+  'Cold Dew (Han Lu)': 10, 'Start of Winter (Li Dong)': 11, 'Major Snow (Da Xue)': 0
+};
+
+// World National Capitals ONLY (Format: "Country|Capital|Longitude|Latitude|Standard_UTC_Offset")
+const WORLD_CAPITALS_RAW = [
+  'Afghanistan|Kabul|69.18|34.53|4.5',
+  'Albania|Tirana|19.82|41.33|1',
+  'Algeria|Algiers|3.06|36.75|1',
+  'Andorra|Andorra la Vella|1.52|42.51|1',
+  'Angola|Luanda|13.23|-8.84|1',
+  'Antigua and Barbuda|Saint John\'s|-61.85|17.12|-4',
+  'Argentina|Buenos Aires|-58.38|-34.60|-3',
+  'Armenia|Yerevan|44.51|40.18|4',
+  'Australia|Canberra|149.13|-35.28|10',
+  'Austria|Vienna|16.37|48.21|1',
+  'Azerbaijan|Baku|49.87|40.41|4',
+  'Bahamas|Nassau|-77.35|25.05|-5',
+  'Bahrain|Manama|50.59|26.23|3',
+  'Bangladesh|Dhaka|90.41|23.81|6',
+  'Barbados|Bridgetown|-59.61|13.10|-4',
+  'Belarus|Minsk|27.57|53.90|3',
+  'Belgium|Brussels|4.35|50.85|1',
+  'Belize|Belmopan|-88.77|17.25|-6',
+  'Benin|Porto-Novo|2.63|6.50|1',
+  'Bhutan|Thimphu|89.64|27.47|6',
+  'Bolivia|Sucre|-65.26|-19.02|-4',
+  'Bosnia and Herzegovina|Sarajevo|18.41|43.86|1',
+  'Botswana|Gaborone|25.91|-24.63|2',
+  'Brazil|Brasília|-47.88|-15.79|-3',
+  'Brunei|Bandar Seri Begawan|114.94|4.90|8',
+  'Bulgaria|Sofia|23.32|42.70|2',
+  'Burkina Faso|Ouagadougou|-1.52|12.37|0',
+  'Burundi|Gitega|29.93|-3.43|2',
+  'Cabo Verde|Praia|-23.51|14.93|-1',
+  'Cambodia|Phnom Penh|104.92|11.56|7',
+  'Cameroon|Yaoundé|11.52|3.85|1',
+  'Canada|Ottawa|-75.70|45.42|-5',
+  'Central African Republic|Bangui|18.56|4.39|1',
+  'Chad|N\'Djamena|15.05|12.13|1',
+  'Chile|Santiago|-70.67|-33.45|-4',
+  'China|Beijing|116.40|39.90|8',
+  'Colombia|Bogotá|-74.07|4.71|-5',
+  'Comoros|Moroni|43.26|-11.70|3',
+  'Congo (Brazzaville)|Brazzaville|15.28|-4.27|1',
+  'Congo (Kinshasa)|Kinshasa|15.27|-4.44|1',
+  'Costa Rica|San José|-84.09|9.93|-6',
+  'Croatia|Zagreb|15.98|45.81|1',
+  'Cuba|Havana|-82.37|23.11|-5',
+  'Cyprus|Nicosia|33.38|35.19|2',
+  'Czechia|Prague|14.44|50.08|1',
+  'Denmark|Copenhagen|12.57|55.68|1',
+  'Djibouti|Djibouti|43.15|11.59|3',
+  'Dominica|Roseau|-61.39|15.30|-4',
+  'Dominican Republic|Santo Domingo|-69.93|18.49|-4',
+  'Ecuador|Quito|-78.47|-0.18|-5',
+  'Egypt|Cairo|31.24|30.04|2',
+  'El Salvador|San Salvador|-89.22|13.69|-6',
+  'Equatorial Guinea|Malabo|8.78|3.75|1',
+  'Eritrea|Asmara|38.93|15.32|3',
+  'Estonia|Tallinn|24.75|59.44|2',
+  'Eswatini|Mbabane|31.14|-26.31|2',
+  'Ethiopia|Addis Ababa|38.76|9.01|3',
+  'Fiji|Suva|178.44|-18.14|12',
+  'Finland|Helsinki|24.94|60.17|2',
+  'France|Paris|2.35|48.86|1',
+  'Gabon|Libreville|9.45|0.42|1',
+  'Gambia|Banjul|-16.58|13.45|0',
+  'Georgia|Tbilisi|44.83|41.72|4',
+  'Germany|Berlin|13.40|52.52|1',
+  'Ghana|Accra|-0.19|5.60|0',
+  'Greece|Athens|23.73|37.98|2',
+  'Grenada|Saint George\'s|-61.75|12.06|-4',
+  'Guatemala|Guatemala City|-90.51|14.63|-6',
+  'Guinea|Conakry|-13.58|9.64|0',
+  'Guinea-Bissau|Bissau|-15.59|11.86|0',
+  'Guyana|Georgetown|-58.16|6.80|-4',
+  'Haiti|Port-au-Prince|-72.34|18.59|-5',
+  'Honduras|Tegucigalpa|-87.21|14.07|-6',
+  'Hungary|Budapest|19.04|47.50|1',
+  'Iceland|Reykjavík|-21.94|64.15|0',
+  'India|New Delhi|77.21|28.61|5.5',
+  'Indonesia|Jakarta|106.85|-6.21|7',
+  'Iran|Tehran|51.39|35.69|3.5',
+  'Iraq|Baghdad|44.37|33.31|3',
+  'Ireland|Dublin|-6.26|53.35|0',
+  'Israel|Jerusalem|35.21|31.77|2',
+  'Italy|Rome|12.50|41.90|1',
+  'Ivory Coast|Yamoussoukro|-5.28|6.83|0',
+  'Jamaica|Kingston|-76.79|18.00|-5',
+  'Japan|Tokyo|139.69|35.69|9',
+  'Jordan|Amman|35.93|31.95|3',
+  'Kazakhstan|Astana|71.45|51.17|5',
+  'Kenya|Nairobi|36.82|-1.29|3',
+  'Kiribati|Tarawa|172.98|1.33|12',
+  'Kuwait|Kuwait City|47.98|29.38|3',
+  'Kyrgyzstan|Bishkek|74.57|42.87|6',
+  'Laos|Vientiane|102.63|17.97|7',
+  'Latvia|Riga|24.11|56.95|2',
+  'Lebanon|Beirut|35.50|33.89|2',
+  'Lesotho|Maseru|27.48|-29.32|2',
+  'Liberia|Monrovia|-10.80|6.31|0',
+  'Libya|Tripoli|13.19|32.89|2',
+  'Liechtenstein|Vaduz|9.52|47.14|1',
+  'Lithuania|Vilnius|25.28|54.69|2',
+  'Luxembourg|Luxembourg|6.13|49.61|1',
+  'Madagascar|Antananarivo|47.52|-18.88|3',
+  'Malawi|Lilongwe|33.77|-13.96|2',
+  'Malaysia|Kuala Lumpur|101.69|3.14|8',
+  'Maldives|Malé|73.51|4.18|5',
+  'Mali|Bamako|-8.00|12.64|0',
+  'Malta|Valletta|14.51|35.90|1',
+  'Marshall Islands|Majuro|171.38|7.09|12',
+  'Mauritania|Nouakchott|-15.96|18.07|0',
+  'Mauritius|Port Louis|57.50|-20.16|4',
+  'Mexico|Mexico City|-99.13|19.43|-6',
+  'Micronesia|Palikir|158.16|6.92|11',
+  'Moldova|Chișinău|28.86|47.01|2',
+  'Monaco|Monaco|7.42|43.74|1',
+  'Mongolia|Ulaanbaatar|106.91|47.92|8',
+  'Montenegro|Podgorica|19.26|42.44|1',
+  'Morocco|Rabat|-6.85|34.02|1',
+  'Mozambique|Maputo|32.57|-25.97|2',
+  'Myanmar|Naypyidaw|96.08|19.76|6.5',
+  'Namibia|Windhoek|17.07|-22.56|2',
+  'Nauru|Yaren|166.92|-0.55|12',
+  'Nepal|Kathmandu|85.32|27.72|5.75',
+  'Netherlands|Amsterdam|4.90|52.37|1',
+  'New Zealand|Wellington|174.78|-41.29|12',
+  'Nicaragua|Managua|-86.24|12.11|-6',
+  'Niger|Niamey|2.11|13.51|1',
+  'Nigeria|Abuja|7.49|9.06|1',
+  'North Korea|Pyongyang|125.76|39.04|9',
+  'North Macedonia|Skopje|21.43|42.00|1',
+  'Norway|Oslo|10.75|59.91|1',
+  'Oman|Muscat|58.41|23.59|4',
+  'Pakistan|Islamabad|73.05|33.68|5',
+  'Palau|Ngerulmud|134.62|7.50|9',
+  'Palestine|Ramallah|35.20|31.90|2',
+  'Panama|Panama City|-79.52|8.98|-5',
+  'Papua New Guinea|Port Moresby|147.18|-9.44|10',
+  'Paraguay|Asunción|-57.58|-25.26|-4',
+  'Peru|Lima|-77.04|-12.05|-5',
+  'Philippines|Manila|120.98|14.60|8',
+  'Poland|Warsaw|21.01|52.23|1',
+  'Portugal|Lisbon|-9.14|38.72|0',
+  'Qatar|Doha|51.53|25.29|3',
+  'Romania|Bucharest|26.10|44.43|2',
+  'Russia|Moscow|37.62|55.76|3',
+  'Rwanda|Kigali|30.06|-1.94|2',
+  'Saint Kitts and Nevis|Basseterre|-62.72|17.30|-4',
+  'Saint Lucia|Castries|-60.98|14.01|-4',
+  'Saint Vincent and the Grenadines|Kingstown|-61.22|13.16|-4',
+  'Samoa|Apia|-171.76|-13.85|13',
+  'San Marino|San Marino|12.46|43.94|1',
+  'São Tomé and Príncipe|São Tomé|6.73|0.34|0',
+  'Saudi Arabia|Riyadh|46.68|24.71|3',
+  'Senegal|Dakar|-17.44|14.72|0',
+  'Serbia|Belgrade|20.45|44.79|1',
+  'Seychelles|Victoria|55.45|-4.62|4',
+  'Sierra Leone|Freetown|-13.23|8.46|0',
+  'Singapore|Singapore|103.82|1.35|8',
+  'Slovakia|Bratislava|17.11|48.15|1',
+  'Slovenia|Ljubljana|14.51|46.06|1',
+  'Solomon Islands|Honiara|159.97|-9.44|11',
+  'Somalia|Mogadishu|45.32|2.05|3',
+  'South Africa|Pretoria|28.19|-25.75|2',
+  'South Korea|Seoul|126.98|37.57|9',
+  'South Sudan|Juba|31.58|4.86|2',
+  'Spain|Madrid|-3.70|40.42|1',
+  'Sri Lanka|Sri Jayawardenepura Kotte|79.90|6.89|5.5',
+  'Sudan|Khartoum|32.56|15.50|2',
+  'Suriname|Paramaribo|-55.20|5.85|-3',
+  'Sweden|Stockholm|18.07|59.33|1',
+  'Switzerland|Bern|7.45|46.95|1',
+  'Syria|Damascus|36.28|33.51|3',
+  'Taiwan|Taipei|121.56|25.03|8',
+  'Tajikistan|Dushanbe|68.78|38.56|5',
+  'Tanzania|Dodoma|35.75|-6.16|3',
+  'Thailand|Bangkok|100.50|13.76|7',
+  'Timor-Leste|Dili|125.57|-8.56|9',
+  'Togo|Lomé|1.21|6.13|0',
+  'Tonga|Nuku\'alofa|-175.20|-21.14|13',
+  'Trinidad and Tobago|Port of Spain|-61.52|10.67|-4',
+  'Tunisia|Tunis|10.18|36.81|1',
+  'Turkey|Ankara|32.86|39.93|3',
+  'Turkmenistan|Ashgabat|58.38|37.96|5',
+  'Tuvalu|Funafuti|179.20|-8.52|12',
+  'Uganda|Kampala|32.58|0.35|3',
+  'Ukraine|Kyiv|30.52|50.45|2',
+  'United Arab Emirates|Abu Dhabi|54.37|24.45|4',
+  'United Kingdom|London|-0.13|51.51|0',
+  'United States|Washington, D.C.|-77.04|38.91|-5',
+  'Uruguay|Montevideo|-56.16|-34.90|-3',
+  'Uzbekistan|Tashkent|69.24|41.30|5',
+  'Vanuatu|Port Vila|168.32|-17.73|11',
+  'Vatican City|Vatican City|12.45|41.90|1',
+  'Venezuela|Caracas|-66.90|10.48|-4',
+  'Vietnam|Hanoi|105.85|21.03|7',
+  'Yemen|Sana\'a|44.21|15.37|3',
+  'Zambia|Lusaka|28.28|-15.39|2',
+  'Zimbabwe|Harare|31.05|-17.83|2'
+];
+
+const ALL_CAPITALS = [];
+const CAPITAL_MAP = {};
+WORLD_CAPITALS_RAW.forEach((row, idx) => {
+  const [country, capital, lngStr, latStr, tzStr] = row.split('|');
+  const lng = parseFloat(lngStr);
+  const lat = parseFloat(latStr);
+  const tz = parseFloat(tzStr);
+  const id = `cap_${idx}`;
+  const display = country === capital ? capital : `${capital}, ${country}`;
+  const searchKey = `${country} ${capital}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const obj = { id, country, capital, display, lng, lat, tz, searchKey };
+  ALL_CAPITALS.push(obj);
+  CAPITAL_MAP[id] = obj;
+});
+
+const FEATURED_CAPITAL_NAMES = [
+  'Washington, D.C.', 'London', 'Ottawa', 'Canberra', 'Wellington',
+  'Paris', 'Berlin', 'Tokyo', 'Seoul', 'Singapore',
+  'Taipei', 'Beijing', 'Bangkok', 'New Delhi', 'Kuala Lumpur', 'Jakarta'
+];
+const FEATURED_CAPITALS = FEATURED_CAPITAL_NAMES.map(n => ALL_CAPITALS.find(c => c.capital === n)).filter(Boolean);
+
+const GLOBAL_TZ_OPTIONS = [
+  { v: -12, t: 'UTC−12 (Baker Island)' },
+  { v: -11, t: 'UTC−11 (American Samoa)' },
+  { v: -10, t: 'UTC−10 (Hawaii)' },
+  { v: -9, t: 'UTC−9 (Alaska)' },
+  { v: -8, t: 'UTC−8 (US/Canada Pacific · LA / Vancouver)' },
+  { v: -7, t: 'UTC−7 (US/Canada Mountain · Denver)' },
+  { v: -6, t: 'UTC−6 (US/Canada Central · Chicago / Mexico City)' },
+  { v: -5, t: 'UTC−5 (US/Canada Eastern · New York / Toronto)' },
+  { v: -4, t: 'UTC−4 (Atlantic · Santiago / Caracas)' },
+  { v: -3.5, t: 'UTC−3:30 (Newfoundland)' },
+  { v: -3, t: 'UTC−3 (Brazil / Argentina)' },
+  { v: -2, t: 'UTC−2 (Mid-Atlantic)' },
+  { v: -1, t: 'UTC−1 (Azores)' },
+  { v: 0, t: 'UTC+0 (London / Dublin / Lisbon / GMT)' },
+  { v: 1, t: 'UTC+1 (Central Europe · Paris / Berlin / Rome)' },
+  { v: 2, t: 'UTC+2 (Eastern Europe / Cairo / Johannesburg)' },
+  { v: 3, t: 'UTC+3 (Moscow / Istanbul / Riyadh / Nairobi)' },
+  { v: 3.5, t: 'UTC+3:30 (Tehran)' },
+  { v: 4, t: 'UTC+4 (Dubai / Baku)' },
+  { v: 4.5, t: 'UTC+4:30 (Kabul)' },
+  { v: 5, t: 'UTC+5 (Islamabad / Tashkent)' },
+  { v: 5.5, t: 'UTC+5:30 (India / Sri Lanka)' },
+  { v: 5.75, t: 'UTC+5:45 (Nepal)' },
+  { v: 6, t: 'UTC+6 (Dhaka / Thimphu)' },
+  { v: 6.5, t: 'UTC+6:30 (Myanmar)' },
+  { v: 7, t: 'UTC+7 (Bangkok / Hanoi / Jakarta)' },
+  { v: 8, t: 'UTC+8 (Singapore / Taipei / Beijing / Perth)' },
+  { v: 9, t: 'UTC+9 (Tokyo / Seoul)' },
+  { v: 9.5, t: 'UTC+9:30 (Adelaide / Darwin)' },
+  { v: 10, t: 'UTC+10 (Sydney / Melbourne / Canberra)' },
+  { v: 11, t: 'UTC+11 (Solomon Islands / Nouméa)' },
+  { v: 12, t: 'UTC+12 (New Zealand · Auckland / Fiji)' },
+  { v: 13, t: 'UTC+13 (Samoa / Tonga)' },
+  { v: 14, t: 'UTC+14 (Line Islands)' }
+];
+
+const APP_STATE = {
+  calendarType: 'solar',
+  locationMode: 'capital',
+  gender: null,
+  tzManuallySet: false,
+  lastResult: null
+};
+
+/* ============================================================================
+ * 2. Idiomatic English Knowledge Base: Indicators, 5 Dimensions, 3 Traditions & Classics
+ * ============================================================================ */
+
+const STAR_DHARMA_EXPLAIN = {
+  'Tongzi (Innocent Heart)': {
+    short: 'Sensitive, clear-eyed, and unmoved by superficial status',
+    desc: 'Traditional folklore attached scary superstitions to this marker—ignore all of that. Psychologically and contemplatively, it simply points to a finely tuned sensitivity and an inner detachment from worldly status games. People with this indicator often feel an unexpected sense of relief when walking into a quiet sanctuary or hearing calm chanting.'
+  },
+  'Canopy Star (Huagai)': {
+    short: 'Comfortable in solitude with a natural draw toward depth',
+    desc: 'You carry a quiet inner room that rarely needs loud crowds to feel whole. Philosophy, contemplative inquiry, and reflective art tend to feel like home, giving you a natural foundation for stillness.'
+  },
+  'Taiji Nobleman': {
+    short: 'Reflective insight that looks beneath surface appearances',
+    desc: 'You rarely settle for surface-level answers. Questions about cause and effect, human nature, and how the mind works naturally engage your curiosity—making Buddhist insights click quickly once explained plainly.'
+  },
+  'Heavenly Nobleman': {
+    short: 'Timely guidance and supportive mentors along the way',
+    desc: 'When you hit a crossroads or get stuck in your practice, the right book, wise friend, or grounded teacher tends to show up at the right time, helping you avoid unnecessary detours.'
+  },
+  'Academic Star (Wenchang)': {
+    short: 'Clear comprehension and structured learning',
+    desc: 'You absorb ideas cleanly and spot the main thread even in detailed texts. You tend to thrive when you understand the logical map of a practice before diving into daily meditation.'
+  },
+  'Heavenly Virtue': {
+    short: 'Grounded integrity and quiet inner steadiness',
+    desc: 'A built-in preference for fairness and goodwill gives your mind a stable ethical anchor. In Buddhism, that everyday integrity is what allows deeper meditation to feel safe and settled.'
+  },
+  'Monthly Virtue': {
+    short: 'Warmth, flexibility, and ease in building goodwill',
+    desc: 'You naturally lean toward kindness and mutual respect rather than rigid confrontation. That gentle relational tone makes community life and compassion-based practices feel effortless.'
+  },
+  'Blade Star (Yangren)': {
+    short: 'Decisive willpower and follow-through under pressure',
+    desc: 'You have strong drive and rarely shy away from hard work. Once a practice makes sense to you, your capacity to break old habits and stay consistent is remarkable—the key is channeling intensity into steady calm.'
+  },
+  'Traveling Horse': {
+    short: 'Active, adaptable energy that learns best in motion',
+    desc: 'Sitting rigidly still for hours right away may feel unnatural to you. Movement, travel, walking meditation, and applying mindfulness right inside busy daily life tend to open your mind far faster.'
+  },
+  'Emptiness Void (Kongwang)': {
+    short: 'Natural perspective on impermanence and letting go',
+    desc: 'Even while engaging fully with life, you periodically step back and sense how temporary wins and losses really are. That spontaneous perspective gives you a head start in understanding Buddhist non-attachment.'
+  },
+  'Solitude Star': {
+    short: 'Self-reliant emotional processing in quiet spaces',
+    desc: 'You do not rely on constant external stimulation to recharge. Your comfort with quiet self-reflection provides fertile soil for noticing thoughts without getting swept away by them.'
+  },
+  'Heaven\'s Gate (Xu & Hai)': {
+    short: 'Strong pull toward meaning and spiritual inquiry',
+    desc: 'In classical cosmology, the combination of Dog (Xu) and Pig (Hai) symbolizes an open threshold toward big-picture contemplation. It often shows up in people who feel a recurring call to look beyond material routines.'
+  },
+  'Four Storehouses (Earth Vaults)': {
+    short: 'Deep subconscious memory and reflective depth',
+    desc: 'Having multiple Earth branches (Dragon, Dog, Ox, Goat) points to a mind that stores impressions deeply. Many people with this pattern describe a striking sense of familiarity when first encountering contemplative teachings.'
+  }
+};
+
+const RADAR_DIM_EXPLAIN = {
+  intuition: {
+    name: 'Direct Insight',
+    short: 'Grasping the essence immediately without getting bogged down in rules',
+    desc: 'You tend to cut straight to the point. Rather than memorizing complex checklists, a single clear pointer or lived moment of clarity can shift how you see an entire problem.'
+  },
+  analysis: {
+    name: 'Analytical Clarity',
+    short: 'Wanting to understand how the mind works before committing',
+    desc: 'You do not take things on blind faith. Once you see the clear psychology behind how stress and habits are constructed, your confidence becomes steady and unshakable.'
+  },
+  stillness: {
+    name: 'Inner Stillness',
+    short: 'Settling into calm focus without easily getting pulled off center',
+    desc: 'You have a natural capacity to slow down and rest in quiet awareness. Simple practices like following the breath or quiet walking quickly bring a tangible sense of ease.'
+  },
+  compassion: {
+    name: 'Active Compassion',
+    short: 'Empathy in action—growing wiser through caring and responsibility',
+    desc: 'You feel others\' struggles keenly and naturally step up to help. For you, kindness in daily relationships and community service opens the heart far more reliably than isolating yourself.'
+  },
+  transformation: {
+    name: 'Transformative Drive',
+    short: 'Facing intensity head-on and turning friction into resilience',
+    desc: 'Your emotional energy is vivid and direct. Rather than suppressing strong feelings, you grow fastest when you learn to channel pressure, frustration, and vitality into clear awareness.'
+  }
+};
+
+const TRADITION_META = {
+  theravada: {
+    key: 'theravada',
+    name: 'Theravāda',
+    badgeCls: 'bg-zen-600 text-white',
+    cardBg: 'bg-zen-50/65 dark:bg-zen-900/25',
+    borderCls: 'border-zen-200 dark:border-zen-800/80',
+    accentBorder: 'border-l-zen-600 dark:border-l-zen-500'
+  },
+  mahayana: {
+    key: 'mahayana',
+    name: 'Mahāyāna',
+    badgeCls: 'bg-sandal-600 text-white',
+    cardBg: 'bg-sandal-50/70 dark:bg-sandal-700/15',
+    borderCls: 'border-sandal-200 dark:border-sandal-700/60',
+    accentBorder: 'border-l-sandal-500 dark:border-l-sandal-400'
+  },
+  vajrayana: {
+    key: 'vajrayana',
+    name: 'Vajrayāna (Tibetan)',
+    badgeCls: 'bg-plum-600 text-white',
+    cardBg: 'bg-plum-50/65 dark:bg-plum-900/25',
+    borderCls: 'border-plum-200 dark:border-plum-800/80',
+    accentBorder: 'border-l-plum-600 dark:border-l-plum-400'
+  }
+};
+
+const SCHOOLS_DB = [
+  // ---- Theravāda ----
+  {
+    id: 'theravada_vipassana',
+    traditionKey: 'theravada',
+    name: 'Mindfulness & Insight (Vipassanā)',
+    tagline: 'Clear step-by-step method · Grounded & practical · Zero mystification',
+    intro: 'The foundational contemplative method of Theravāda Buddhism and the root of modern mindfulness. Without elaborate ritual, it trains you to observe breath, physical sensations, and passing thoughts directly so anxiety loses its grip.',
+    primaryClassic: 'satipatthana',
+    dailyFocus: 'Sit quietly for 5–10 minutes each day and feel the physical sensation of breathing at the nose or belly. Whenever your mind wanders, simply note it and gently return—no self-criticism.'
+  },
+  {
+    id: 'theravada_forest',
+    traditionKey: 'theravada',
+    name: 'Thai Forest Tradition & Loving-Kindness (Mettā)',
+    tagline: 'Warm, unhurried awareness · Softens self-criticism · Woven into daily life',
+    intro: 'Inspired by Thai Forest masters like Ajahn Chah, this approach turns walking, eating, and ordinary chores into relaxed mindfulness. Paired with Loving-Kindness (Mettā), it gently dissolves chronic tension, inner harshness, and interpersonal friction.',
+    primaryClassic: 'ajahn_chah',
+    dailyFocus: 'Feel your feet meeting the ground while walking. Before sleep, spend 3 minutes silently wishing yourself—and then someone you care about—peace, ease, and freedom from worry.'
+  },
+
+  // ---- Mahāyāna (including Esoteric Shingon / Tangmi) ----
+  {
+    id: 'mahayana_zhenyan',
+    traditionKey: 'mahayana',
+    name: 'East Asian Esoteric (Tangmi / Shingon: Womb & Diamond Realms) & Chan-Esoteric Mind',
+    tagline: 'Compassion + decisive clarity · Channels high energy into calm focus',
+    intro: 'The East Asian counterpart to Tibetan Vajrayāna, uniting the Womb Realm (inherent compassion and spaciousness) with the Diamond Realm (sharp, transformative wisdom). While the classical Tang-dynasty lineage largely faded in mainland China, its full textual system was preserved through Amoghavajra\'s translations and Kūkai\'s Shingon works in Japan, with modern cultural revivals such as Jing\'an Temple in Shanghai and Chan-Esoteric teachers like Elder Yuanyin offering accessible entry points.',
+    primaryClassic: 'zhenyan_corpus',
+    dailyFocus: 'Rather than forcing a silent mind, pair slow exhalations with calm vocal recitation of a short mantra or contemplative phrase, letting sound and rhythm settle excess tension before resting in quiet openness.'
+  },
+  {
+    id: 'mahayana_chan',
+    traditionKey: 'mahayana',
+    name: 'Chan / Zen (Everyday Mindfulness & Direct Inquiry)',
+    tagline: 'Strips away rigid formulas · Direct & refreshing · Practice in the middle of life',
+    intro: 'Blending Indian wisdom with Daoist naturalness, Chan/Zen emphasizes waking up right inside ordinary moments—making tea, working, or talking with family—by turning awareness back to see your own assumptions clearly.',
+    primaryClassic: 'platform_sutra',
+    dailyFocus: 'Choose one routine task each day (washing dishes, making coffee, commuting) and do it with undivided attention, noticing whenever your mind starts rehearsing the past or future.'
+  },
+  {
+    id: 'mahayana_pureland',
+    traditionKey: 'mahayana',
+    name: 'Pure Land Mindfulness (Single-Pointed Recitation)',
+    tagline: 'Remarkably simple · Ideal for busy minds · Replaces rumination with one steady anchor',
+    intro: 'One of the most widely practiced and accessible East Asian paths. Instead of wrestling with complex philosophy, you use a single calm, rhythmic phrase (such as "Amitābha" or a peaceful cue) to gather scattered thoughts into steadiness.',
+    primaryClassic: 'mituo_yaojie',
+    dailyFocus: 'During a quiet morning or evening walk, silently repeat one calm anchor phrase in sync with your breath or steps for 5–10 minutes, gently returning whenever distractions arise.'
+  },
+  {
+    id: 'mahayana_weishi',
+    traditionKey: 'mahayana',
+    name: 'Yogācāra (Buddhist Psychology of Mind & Habit)',
+    tagline: 'Structured mental map · Explains how habits form · Built for analytical thinkers',
+    intro: 'Often described as classical Buddhist depth psychology, Yogācāra maps how sensory impressions, ego-defenses, and subconscious "habit seeds" (vāsanā) generate emotional reactions—ideal if you want clear logic before trusting a practice.',
+    primaryClassic: 'weishi',
+    dailyFocus: 'Take 5 minutes before bed to review one moment that triggered you today: separate the raw facts of what happened from the extra story your mind added afterward.'
+  },
+  {
+    id: 'mahayana_tiantai_huayan',
+    traditionKey: 'mahayana',
+    name: 'Tiantai & Huayan (Calm-and-Insight + Interconnected Vision)',
+    tagline: 'Balanced structure & wide perspective · Steadiness paired with generous openness',
+    intro: 'Tiantai lays out a clear balance of calming the mind (śamatha) and seeing clearly (vipaśyanā), while Huayan widens your lens to see how deeply everything is interconnected—expanding your heart beyond petty worries.',
+    primaryClassic: 'huanyuan_guan',
+    dailyFocus: 'Try a "settle, then zoom out" pause: sit quietly for 5 minutes until your breathing slows, then view today\'s stressor from the perspective of five years from now.'
+  },
+
+  // ---- Vajrayāna (Tibetan) ----
+  {
+    id: 'vajrayana_gelug',
+    traditionKey: 'vajrayana',
+    name: 'Gelug (Graduated Path / Lamrim)',
+    tagline: 'Clear step-by-step roadmap · Logical reflection · Steady & reliable',
+    intro: 'Founded by Je Tsongkhapa, the Gelug tradition organizes the entire Buddhist path into a structured progression—starting with appreciation of life, ethical clarity, and steady analytical meditation so you never feel lost.',
+    primaryClassic: 'lamrim',
+    dailyFocus: 'Read one short paragraph of a practical commentary each day, close the book, and reflect for 5 minutes on how a wiser, more spacious perspective would change one situation you face today.'
+  },
+  {
+    id: 'vajrayana_nyingma_kagyu',
+    traditionKey: 'vajrayana',
+    name: 'Nyingma & Kagyu (Energy Transformation & Open Awareness)',
+    tagline: 'Works with strong emotion · Breath, sound & clear presence',
+    intro: 'Nyingma is known for vivid, heartfelt teachings and resting directly in open awareness; Kagyu emphasizes direct experiential practice. Both excel at working with high energy and strong emotions—transforming restlessness into lucid calm instead of suppressing it.',
+    primaryClassic: 'wuran_zhiguan',
+    dailyFocus: 'When restless or frustrated, exhale slowly while softly chanting a calming mantra or picturing cool, clear light releasing tightness in the chest, then rest for one minute in open stillness.'
+  },
+  {
+    id: 'vajrayana_sakya',
+    traditionKey: 'vajrayana',
+    name: 'Sakya (Parting from Clinging & Mind Training / Lojong)',
+    tagline: 'Street-smart reframing · Turns workplace & relational friction into growth',
+    intro: 'Renowned for "Parting from the Four Attachments" and practical Mind Training (Lojong) slogans. It is tailor-made for busy relationships, career pressure, and ups and downs—teaching you to turn setbacks directly into patience and emotional maturity.',
+    primaryClassic: 'lojong',
+    dailyFocus: 'When someone irritates you or plans fall apart, pause for three slow breaths and silently remind yourself: "This exact moment is the gym where patience and spaciousness are built."'
+  }
+];
+
+/* ============================================================================
+ * 3. Curated Texts & Trusted Teachers (Global English + Classical Taishō/Pāli/Tibetan)
+ * ============================================================================ */
+
+const SCRIPTURES_DB = {
+  // ---------------- Mahāyāna ----------------
+  zhenyan_corpus: {
+    title: 'Mahāvairocana & Vajraśekhara Tantras (Intros) · Kūkai\'s "Major Works"',
+    traditionKey: 'mahayana',
+    tag: 'Tangmi / Shingon · Compassion & Transformative Wisdom',
+    core: 'The core texts of East Asian Esoteric Buddhism (Taishō Canon), balancing inherent compassion (Womb Realm) with decisive clarity (Diamond Realm). Modern introductions to Kūkai\'s essays (such as his commentary on the Heart Sutra) make these ideas vivid and approachable.',
+    howToRead: 'Skip heavy ritual details at first; focus on the core insight that clarity and compassion are already present in your own mind, then explore gentle breath-and-sound focus.',
+    masters: 'Yoshito Hakeda ("Kūkai: Major Works"), Amoghavajra\'s classical translations (Taishō Canon), Jing\'an Temple (Shanghai) Tangmi cultural publications, Elder Yuanyin ("Essentials of Mind-Cultivation" / Chan-Esoteric talks)'
+  },
+  platform_sutra: {
+    title: 'The Platform Sutra of the Sixth Patriarch (Huineng)',
+    traditionKey: 'mahayana',
+    tag: 'Everyday Zen · Candid & Down-to-Earth',
+    core: 'One of the most beloved classics of Chinese Zen. Spoken in lively, direct language, it dismantles the myth that spirituality requires escaping the world, showing that awakening happens right inside ordinary awareness.',
+    howToRead: 'Read it like a candid conversation with a wise mentor. Whenever a line hits close to home, pause there rather than rushing to finish the chapter.',
+    masters: 'Master Sheng Yen ("The Platform Sutra" lectures), Master Hsing Yun ("The Platform Sutra" talks), Master Jinghui ("Living Chan"), Master Hsuan Hua\'s commentary, Master Ti Fo\'s video series, Red Pine\'s English translation'
+  },
+  diamond_heart: {
+    title: 'The Diamond Sutra & The Heart Sutra',
+    traditionKey: 'mahayana',
+    tag: 'Core Wisdom · Letting Go of Over-Attachment',
+    core: 'Respected across both Buddhist and Daoist traditions. The Heart Sutra is barely one page—ideal for grounding a noisy mind—while the Diamond Sutra teaches how to act wholeheartedly without clinging tightly to outcomes.',
+    howToRead: 'Try copying or slowly reading the Heart Sutra when stressed. Pair the Diamond Sutra with a clear commentary so its paradoxes click as practical freedom.',
+    masters: 'Thich Nhat Hanh ("The Diamond That Cuts Through Illusion" & "The Other Shore"), Master Sheng Yen, Master Hsing Yun, Master Ti Fo, Master Mengcan, Master Jinghui, Elder Yuanyin, Master Yinshun'
+  },
+  yuanjue_sutra: {
+    title: 'The Sutra of Complete Enlightenment (Yuanjue Jing)',
+    traditionKey: 'mahayana',
+    tag: 'Clear Q&A · Multiple Meditation Styles',
+    core: 'Structured as twelve practical questions asked by seekers about why confusion arises and how to meditate effectively. It lays out calming, contemplative reflection, and quiet awareness in an exceptionally clear format.',
+    howToRead: 'Take one question-and-answer section at a time alongside a spoken commentary, comparing the text\'s descriptions directly with your own experience in meditation.',
+    masters: 'Master Sheng Yen ("Complete Enlightenment"), Master Ti Fo\'s video series, Master Mengcan\'s lectures, Charles Muller\'s English translation, Nan Huai-Chin\'s commentary'
+  },
+  huanyuan_guan: {
+    title: 'Contemplation of Returning to the Source (Wangjin Huanyuan Guan)',
+    traditionKey: 'mahayana',
+    tag: 'Huayan Essence · Expansive Yet Concise',
+    core: 'A remarkably compact treatise by Huayan patriarch Fazang that distills the vast Flower Garland Sutra into returning to clear awareness and practicing four everyday virtues—adaptability, gentleness, humility, and steady presence.',
+    howToRead: 'Though short, every paragraph is dense. Pair it with plain-language lectures and focus on applying its four relational attitudes in daily conversations.',
+    masters: 'Master Chin Kung\'s in-depth lecture series, Master Ti Fo\'s complete video talks, English translations of Fazang\'s Huayan treatises'
+  },
+  zuishang_xuemai: {
+    title: 'Treatise on the Supreme Vehicle (Hongren) & Bodhidharma\'s Bloodstream Sermon',
+    traditionKey: 'mahayana',
+    tag: 'Early Chan · Cuts Straight Through Superstition',
+    core: 'Two brief, razor-sharp early Zen essays that point out directly: searching outside yourself for blessings misses the mark—guarding and recognizing your own clear awareness is the real practice.',
+    howToRead: 'Perfect if you dislike long scriptures. Read them slowly with a plain-English commentary to build a crisp, no-nonsense foundation.',
+    masters: 'Red Pine ("The Zen Teaching of Bodhidharma"), Master Ti Fo\'s lecture videos, Master Sheng Yen\'s Zen classics talks, Master Hsuan Hua\'s commentary'
+  },
+  zhengdao_ge: {
+    title: 'Song of Enlightenment (Yongjia Zhengdao Ge)',
+    traditionKey: 'mahayana',
+    tag: 'Poetic Zen · Liberating & Direct',
+    core: 'A vibrant, lyrical poem written by Tang-dynasty master Yongjia. Full of freedom and humor, it cuts through stiffness, self-doubt, and overthinking.',
+    howToRead: 'Read a few stanzas aloud like poetry, then listen to a teacher unpack the lively stories behind the verses.',
+    masters: 'Master Sheng Yen ("The Song of Mind / Song of Enlightenment"), Master Hsuan Hua\'s commentary, Elder Yuanyin\'s talks, Nan Huai-Chin\'s lectures'
+  },
+  mituo_yaojie: {
+    title: 'The Amitābha Sutra · Essentials (Ouyi) & Commentary (Lianchi)',
+    traditionKey: 'mahayana',
+    tag: 'Pure Land Classics · Simple Anchoring',
+    core: 'Two landmark commentaries on the Amitābha Sutra—Master Ouyi\'s concise "Mind-Seal of the Buddhas" and Master Lianchi\'s comprehensive guide—explaining how gentle, single-pointed focus quiets an overactive mind.',
+    howToRead: 'Start with a readable English translation of Master Ouyi\'s commentary ("Mind-Seal of the Buddhas") and focus on the practical mechanics of gathering scattered attention.',
+    masters: 'Master Chin Kung, Master Jing Jie\'s structured talks, Huang Nianzu\'s Pure Land commentaries, J.C. Cleary\'s translation of Ouyi ("Mind-Seal of the Buddhas"), Master Da\'an'
+  },
+  puxian_xingyuan: {
+    title: 'The Practices and Vows of Samantabhadra (Avataṃsaka Sutra)',
+    traditionKey: 'mahayana',
+    tag: 'Generous Vision · Expanding the Heart',
+    core: 'Presents ten expansive practices—respecting others, speaking appreciatively, rejoicing in others\' good fortune, and adapting kindly—that steadily dissolve small-minded anxiety and build deep goodwill.',
+    howToRead: 'Start with "rejoicing in others\' merit": each time you see someone succeed or do something kind, genuinely feel happy for them. Notice how quickly it lifts your mood.',
+    masters: 'Master Benhuan\'s lifelong teachings on Samantabhadra\'s vows, Master Mengcan, Master Chin Kung, Master Hsing Yun ("Humanistic Buddhism")'
+  },
+  dizang_liaofan: {
+    title: 'Liao-Fan\'s Four Lessons & The Kṣitigarbha (Earth Store) Sutra',
+    traditionKey: 'mahayana',
+    tag: 'Building Good Fortune · Shaping Your Own Path',
+    core: 'Liao-Fan\'s Four Lessons is a famous Ming-dynasty memoir showing how destiny is never fixed—humility, self-reflection, and everyday generosity steadily reshape one\'s life. Paired with the Earth Store Sutra, it builds warmth and grounded confidence.',
+    howToRead: 'Read an accessible English edition of Liao-Fan\'s Four Lessons first—it reads like a practical self-improvement classic you can apply the very same day.',
+    masters: 'Master Chin Kung\'s talks on Liao-Fan\'s Four Lessons, Master Mengcan\'s Earth Store Sutra lectures, Master Hsuan Hua, Master Hsing Yun'
+  },
+  vimalakirti: {
+    title: 'The Vimalakīrti Sutra',
+    traditionKey: 'mahayana',
+    tag: 'Layperson\'s Classic · Clarity in Busy Life',
+    core: 'Centered on Vimalakīrti—a witty, wealthy householder deeply engaged in civic and business life—this sutra teaches how to remain inwardly clear and unentangled right in the middle of work, family, and society.',
+    howToRead: 'Start with the opening chapters via a modern translation (such as Burton Watson or Robert Thurman) and enjoy its humor and vivid everyday insights.',
+    masters: 'Master Sheng Yen, Master Hsing Yun, Master Ti Fo, Robert Thurman\'s English translation & lectures'
+  },
+  surangama: {
+    title: 'The Śūraṅgama Sutra (Selected Core Passages)',
+    traditionKey: 'mahayana',
+    tag: 'Sharp Discernment · Grounding a Restless Mind',
+    core: 'Known for cultivating clear discernment, its opening dialogue systematically asks "Where is the mind actually located?" and offers practical methods—like mindful listening—for steadying restlessness and quick temper.',
+    howToRead: 'The full sutra is long; start only with the "Seven Locations of the Mind" and "Avalokiteśvara\'s Ear-Organ Meditation" alongside guided talks.',
+    masters: 'Master Jing Jie\'s practical Śūraṅgama series, Master Hsuan Hua\'s commentary, Buddhist Text Translation Society (BTTS) English edition'
+  },
+  weishi: {
+    title: 'Verses on the Eight Consciousnesses & Treatise of the Hundred Dharmas',
+    traditionKey: 'mahayana',
+    tag: 'Buddhist Psychology · Clear Cognitive Map',
+    core: 'A remarkably precise map of perception, emotion, cognitive bias, and subconscious conditioning. Ideal if you love clear structure and want to see exactly how mental habits operate.',
+    howToRead: 'Treat it like an owner\'s manual for the human mind—pair it with modern diagrams and psychology-friendly lectures.',
+    masters: 'Master Cihang\'s Yogācāra talks, Master Jing Jie\'s Yogācāra overview, Master Yinshun, Thich Nhat Hanh ("Understanding Our Mind"), Ben Connelly ("Inside Vasubandhu\'s Yogacara")'
+  },
+
+  // ---------------- Vajrayāna (Tibetan) ----------------
+  wuran_zhiguan: {
+    title: 'Self-Liberation Through Seeing with Naked Awareness (Padmasambhava)',
+    traditionKey: 'vajrayana',
+    tag: 'Direct Presence · Resting Without Struggle',
+    core: 'A lucid Nyingma classic that cuts straight past over-analysis, pointing to open, uncluttered awareness right now—not chasing the past, not anticipating the future, letting emotions dissolve on their own.',
+    howToRead: 'Short and evocative. Read a few lines slowly alongside a grounded teacher\'s guidance whenever your mind feels tangled.',
+    masters: 'John Myrdhin Reynolds\' translation, Thrangu Rinpoche\'s Mahāmudrā & Dzogchen talks, Yongey Mingyur Rinpoche, Elder Yuanyin\'s cross-tradition Mahāmudrā lectures'
+  },
+  shantideva: {
+    title: 'The Way of the Bodhisattva (Bodhicaryāvatāra · Śāntideva)',
+    traditionKey: 'vajrayana',
+    tag: 'Timeless Classic · Antidote to Anger & Burnout',
+    core: 'Treasured across all four Tibetan lineages, this poetic masterpiece is deeply psychologically astute. Chapter 6 ("Patience") is one of the most insightful, compassionate antidotes to anger and frustration ever written.',
+    howToRead: 'Jump straight into Chapter 6 (Patience) or Chapter 8 (Meditation). Keep it nearby for days when irritation runs high.',
+    masters: 'Pema Chödrön ("No Time to Lose"), Khenpo Sodargye\'s accessible lectures, Padmakara Translation Group edition, Dalai Lama ("A Flash of Lightning in the Dark of Night")'
+  },
+  lamrim: {
+    title: 'The Great Treatise on the Stages of the Path (Lamrim · Tsongkhapa)',
+    traditionKey: 'vajrayana',
+    tag: 'Step-by-Step Blueprint · Structured Clarity',
+    core: 'Organizes the entire Buddhist journey into a clear, logical progression—from valuing your time and handling everyday ethics to cultivating calm focus and deep insight.',
+    howToRead: 'Start with a concise companion guide or audio series covering the initial everyday reflections before tackling the multi-volume treatise.',
+    masters: 'Master Jih-Chang\'s acclaimed Lamrim audio series, Thubten Chodron ("Guided Buddhist Meditations" / Lamrim talks), Alexander Berzin\'s Study Buddhism guides'
+  },
+  lojong: {
+    title: 'Seven Points of Mind Training (Lojong) & Parting from the Four Attachments',
+    traditionKey: 'vajrayana',
+    tag: 'Everyday Reframing · Turning Friction into Fuel',
+    core: 'Punchy, unforgettable mental slogans (like "Drive all blames into one" and "Transform adversity into the path") crafted to dissolve self-pity, defensiveness, and everyday relational stress.',
+    howToRead: 'Save a few slogans as phone notes and pick one each week to test in real-life moments of annoyance or disappointment.',
+    masters: 'Pema Chödrön ("Start Where You Are"), Dzongsar Khyentse Rinpoche, Yongey Mingyur Rinpoche ("The Joy of Living"), Khenpo Sodargye\'s Lojong talks'
+  },
+  kunzang: {
+    title: 'The Words of My Perfect Teacher (Patrul Rinpoche)',
+    traditionKey: 'vajrayana',
+    tag: 'Vivid Storytelling · Warm & Memorable',
+    core: 'Filled with earthy humor, vivid anecdotes, and honest observations about human nature, it gently loosens comparison, perfectionism, and busyness without ever sounding dry.',
+    howToRead: 'Read a few pages before bed like a collection of wisdom stories, letting its warmth and perspective sink in naturally.',
+    masters: 'Padmakara Translation Group edition, Khenpo Sodargye\'s commentary, Dzigar Kongtrul Rinpoche\'s teachings'
+  },
+  thirtyseven: {
+    title: 'The Thirty-Seven Practices of a Bodhisattva (Gyalse Tokme Zangpo)',
+    traditionKey: 'vajrayana',
+    tag: '37 Short Verses · Zero-Barrier Entry',
+    core: 'Just thirty-seven brief four-line verses covering how to handle praise, criticism, family ties, and difficult emotions with dignity and warmth—gentle, portable, and immediately usable.',
+    howToRead: 'Read two or three verses with your morning tea or coffee and choose just one attitude to experiment with that day.',
+    masters: 'Khenpo Sodargye\'s commentary, Ken McLeod ("Reflections on Silver River"), Thubten Chodron\'s talks'
+  },
+
+  // ---------------- Theravāda ----------------
+  satipatthana: {
+    title: 'The Satipaṭṭhāna Sutta & Ānāpānasati (Mindfulness of Breathing) Sutta',
+    traditionKey: 'theravada',
+    tag: 'Root of Mindfulness · Calming Overthinking',
+    core: 'The original blueprint for both Theravāda insight meditation and modern secular mindfulness. It shows step by step how anchoring in the breath and body steadies a scattered, anxious mind.',
+    howToRead: 'Pair the text with a modern teacher\'s practical guide and test each instruction during 5–10 minutes of daily sitting.',
+    masters: 'Bhikkhu Anālayo ("Satipaṭṭhāna: The Direct Path"), Joseph Goldstein ("Mindfulness"), Bhante Gunaratana ("Mindfulness in Plain English"), Ajahn Pramote, Pa-Auk Sayadaw, S.N. Goenka ("The Art of Living")'
+  },
+  dhammapada: {
+    title: 'The Dhammapada',
+    traditionKey: 'theravada',
+    tag: 'Timeless Aphorisms · Approachable for All Ages',
+    core: 'A pocket-sized collection of the Buddha\'s crispest sayings ("Avoid harm, cultivate good, purify the mind"). Clear, poetic, and free of technical jargon.',
+    howToRead: 'Open to any page for 3–5 verses in the morning; carry whichever line resonates most into your day.',
+    masters: 'Gil Fronsdal\'s translation & Audio Dharma talks, Bhikkhu Bodhi, Ajahn Munindo ("Dhammapada Reflections"), Master Yinshun\'s early Buddhism primers'
+  },
+  metta: {
+    title: 'The Karaṇīya Mettā Sutta (Loving-Kindness) & Selected Nikāya Discourses',
+    traditionKey: 'theravada',
+    tag: 'Warm Goodwill · Melting Stress & Harshness',
+    core: 'A short, luminous discourse on cultivating steady, non-hostile goodwill toward yourself and all beings—remarkably effective if you tend to carry hidden tension, perfectionism, or defensiveness.',
+    howToRead: 'Read a plain-English version slowly before sleep, letting your jaw and shoulders unclench as you take in its gentle tone.',
+    masters: 'Sharon Salzberg ("Lovingkindness"), Ajahn Brahm\'s Mettā talks, Bhikkhu Bodhi ("In the Buddha\'s Words"), Venerable Mahinda\'s talks'
+  },
+  ajahn_chah: {
+    title: 'Still, Flowing Water (Teachings of Ajahn Chah)',
+    traditionKey: 'theravada',
+    tag: 'Everyday Metaphors · Warm, Witty & Human',
+    core: 'Down-to-earth talks by Thai Forest master Ajahn Chah using teacups, falling leaves, and flowing streams to illuminate letting go. Warm, funny, and completely free of preachy jargon.',
+    howToRead: 'Keep it on your nightstand or phone. Whenever life feels heavy, read one short talk—the relief is often immediate.',
+    masters: 'Ajahn Chah ("Food for the Heart" / "Still, Flowing Water"), Ajahn Brahm ("Mindfulness, Bliss, and Beyond"), Ajahn Sumedho, Ajahn Pramote\'s English-subtitled talks'
+  }
+};
+
+/* ============================================================================
+ * 4. UI Controls, Location Mode Toggle (Capitals vs Custom), & Global Engine
+ * ============================================================================ */
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('opacity-0');
+  el.classList.add('opacity-100');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    el.classList.remove('opacity-100');
+    el.classList.add('opacity-0');
+  }, 2600);
+}
+
+function showFormError(msg) {
+  const box = document.getElementById('formErrorMsg');
+  if (!msg) {
+    box.classList.add('hidden');
+    box.textContent = '';
+    return;
+  }
+  box.textContent = '⚠️ ' + msg;
+  box.classList.remove('hidden');
+  showToast(msg);
+}
+
+function toggleIntroGuide() {
+  const body = document.getElementById('introGuideBody');
+  const icon = document.getElementById('introArrowIcon');
+  const label = document.getElementById('introToggleLabel');
+  const hidden = body.classList.toggle('hidden');
+  icon.classList.toggle('rotate-180', !hidden);
+  label.textContent = hidden ? 'Show' : 'Hide';
+}
+
+function toggleDimLegend() {
+  const box = document.getElementById('dimLegendBox');
+  const arrow = document.getElementById('dimLegendArrow');
+  const txt = document.getElementById('dimLegendBtnText');
+  const hidden = box.classList.toggle('hidden');
+  arrow.classList.toggle('rotate-180', !hidden);
+  txt.textContent = hidden ? 'What do all 5 dimensions mean?' : 'Hide dimension definitions';
+}
+
+function toggleElderFont() {
+  const isElder = document.documentElement.classList.toggle('elder-mode');
+  document.getElementById('fontToggleLabel').textContent = isElder ? 'Standard' : 'Large Text';
+  try { localStorage.setItem('vm_buddhist_elder_en', isElder ? '1' : '0'); } catch (e) {}
+  showToast(isElder ? 'Switched to Large Text mode for easier reading' : 'Restored standard text size');
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  document.getElementById('themeIcon').textContent = isDark ? '☀' : '☾';
+  try { localStorage.setItem('vm_buddhist_theme_en', isDark ? 'dark' : 'light'); } catch (e) {}
+  if (APP_STATE.lastResult) {
+    renderRadarChart(APP_STATE.lastResult.guide.radar);
+  }
+}
+
+function initUI() {
+  try {
+    if (localStorage.getItem('vm_buddhist_theme_en') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeIcon').textContent = '☀';
+    }
+    if (localStorage.getItem('vm_buddhist_elder_en') === '1') {
+      document.documentElement.classList.add('elder-mode');
+      document.getElementById('fontToggleLabel').textContent = 'Standard';
+    }
+  } catch (e) {}
+
+  setTimeout(() => {
+    if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
+      document.getElementById('libErrorBanner').classList.remove('hidden');
+    }
+  }, 1500);
+
+  const ySel = document.getElementById('inputYear');
+  ySel.innerHTML = '<option value="">Year</option>';
+  for (let y = 2030; y >= 1920; y--) {
+    const opt = document.createElement('option');
+    opt.value = String(y);
+    opt.textContent = String(y);
+    ySel.appendChild(opt);
+  }
+
+  const mSel = document.getElementById('inputMonth');
+  mSel.innerHTML = '<option value="">Month</option>';
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = String(m);
+    opt.textContent = `${String(m).padStart(2, '0')} · ${MONTHS_EN[m - 1]}`;
+    mSel.appendChild(opt);
+  }
+
+  populateDayOptions('');
+
+  const hSel = document.getElementById('inputHour');
+  hSel.innerHTML = '<option value="">Hour</option>';
+  for (let h = 0; h <= 23; h++) {
+    const opt = document.createElement('option');
+    opt.value = String(h);
+    opt.textContent = `${String(h).padStart(2, '0')}:00`;
+    hSel.appendChild(opt);
+  }
+
+  const minSel = document.getElementById('inputMinute');
+  minSel.innerHTML = '<option value="">Min</option>';
+  for (let mi = 0; mi <= 59; mi++) {
+    const opt = document.createElement('option');
+    opt.value = String(mi);
+    opt.textContent = String(mi).padStart(2, '0');
+    minSel.appendChild(opt);
+  }
+
+  const tzSel = document.getElementById('inputTzOffset');
+  tzSel.innerHTML = GLOBAL_TZ_OPTIONS.map(o => `<option value="${o.v}" ${o.v === 0 ? 'selected' : ''}>${o.t}</option>`).join('');
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('cityPickerWrap');
+    const dd = document.getElementById('cityDropdown');
+    if (wrap && dd && !wrap.contains(e.target)) dd.classList.add('hidden');
+  });
+
+  setCalendarType('solar');
+  setLocationMode('capital');
+  setGender(null);
+  document.getElementById('exportContainer').classList.add('hidden');
+  document.getElementById('topActionBar').classList.add('hidden');
+}
+
+function populateDayOptions(preserveVal) {
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  const dSel = document.getElementById('inputDay');
+
+  let maxDays = 31;
+  if (APP_STATE.calendarType === 'solar') {
+    if (yVal && mVal) maxDays = new Date(parseInt(yVal, 10), parseInt(mVal, 10), 0).getDate();
+  } else {
+    maxDays = 30;
+  }
+
+  dSel.innerHTML = '<option value="">Day</option>';
+  for (let d = 1; d <= maxDays; d++) {
+    const opt = document.createElement('option');
+    opt.value = String(d);
+    opt.textContent = String(d).padStart(2, '0');
+    dSel.appendChild(opt);
+  }
+  if (preserveVal && parseInt(preserveVal, 10) <= maxDays) {
+    dSel.value = preserveVal;
+  }
+}
+
+function setCalendarType(type) {
+  APP_STATE.calendarType = type;
+  const tabSolar = document.getElementById('tabSolar');
+  const tabLunar = document.getElementById('tabLunar');
+  const activeCls = 'bg-zen-600 text-white border-zen-600 shadow-sm';
+  const inactiveCls = 'bg-ivory/75 dark:bg-stone-800/60 text-stone-700 dark:text-stone-300 border-warmborder dark:border-warmborder-dark hover:border-zen-500';
+
+  tabSolar.className = 'py-3 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer ' + (type === 'solar' ? activeCls : inactiveCls);
+  tabLunar.className = 'py-3 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer ' + (type === 'lunar' ? activeCls : inactiveCls);
+
+  document.getElementById('leapMonthRow').classList.toggle('hidden', type !== 'lunar');
+  populateDayOptions(document.getElementById('inputDay').value);
+  onDateInputChange();
+}
+
+function setLocationMode(mode) {
+  APP_STATE.locationMode = mode;
+  const capBtn = document.getElementById('locModeCapitalBtn');
+  const cusBtn = document.getElementById('locModeCustomBtn');
+  const activeCls = 'bg-zen-600 text-white shadow-sm';
+  const inactiveCls = 'text-stone-600 dark:text-stone-300 hover:bg-ivory dark:hover:bg-stone-800';
+
+  capBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ' + (mode === 'capital' ? activeCls : inactiveCls);
+  cusBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ' + (mode === 'custom' ? activeCls : inactiveCls);
+
+  document.getElementById('capitalModePanel').classList.toggle('hidden', mode !== 'capital');
+  document.getElementById('customModePanel').classList.toggle('hidden', mode !== 'custom');
+  document.getElementById('cityDropdown').classList.add('hidden');
+
+  if (mode === 'custom') {
+    setTimeout(() => document.getElementById('inputLongitude').focus(), 40);
+  }
+  showFormError('');
+}
+
+function setGender(g) {
+  APP_STATE.gender = g;
+  const btnM = document.getElementById('btnMale');
+  const btnF = document.getElementById('btnFemale');
+  const activeCls = 'bg-zen-600 text-white border-zen-600 shadow-sm';
+  const inactiveCls = 'bg-ivory/75 dark:bg-stone-800/60 text-stone-700 dark:text-stone-300 border-warmborder dark:border-warmborder-dark hover:border-zen-500';
+
+  btnM.className = 'py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer ' + (g === 'male' ? activeCls : inactiveCls);
+  btnF.className = 'py-2.5 rounded-xl text-sm sm:text-base font-medium transition-all border cursor-pointer ' + (g === 'female' ? activeCls : inactiveCls);
+  if (g) showFormError('');
+}
+
+function fmtUtcLabel(tz) {
+  const sign = tz >= 0 ? '+' : '−';
+  const abs = Math.abs(tz);
+  const h = Math.floor(abs);
+  const m = Math.round((abs - h) * 60);
+  return m ? `UTC${sign}${h}:${String(m).padStart(2, '0')}` : `UTC${sign}${h}`;
+}
+
+function renderCityDropdown(queryStr) {
+  const dd = document.getElementById('cityDropdown');
+  const qRaw = (queryStr || '').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  let list = [];
+  let heading = '';
+  if (!qRaw) {
+    list = FEATURED_CAPITALS;
+    heading = `Popular World Capitals (search all ${ALL_CAPITALS.length} national capitals)`;
+  } else {
+    list = ALL_CAPITALS.filter(c => c.searchKey.includes(qRaw)).slice(0, 45);
+    heading = list.length > 0
+      ? `Matching capitals (${list.length})`
+      : 'No matching national capital—switch to Custom Coordinates below';
+  }
+
+  const itemsHtml = list.map(c => {
+    const lngStr = c.lng >= 0 ? `${c.lng.toFixed(2)}°E` : `${Math.abs(c.lng).toFixed(2)}°W`;
+    return `
+      <button type="button" onmousedown="event.preventDefault(); selectCapital('${c.id}')"
+        class="w-full px-3.5 py-2.5 text-left hover:bg-zen-50 dark:hover:bg-zen-900/40 flex items-center justify-between gap-2 text-sm transition cursor-pointer">
+        <span class="font-medium text-stone-800 dark:text-stone-100">${c.display}</span>
+        <span class="text-xs text-stone-400 dark:text-stone-500 shrink-0">${lngStr} · ${fmtUtcLabel(c.tz)}</span>
+      </button>
+    `;
+  }).join('');
+
+  dd.innerHTML = `
+    <div class="px-3.5 py-2 text-xs text-stone-500 dark:text-stone-400 bg-ivory/80 dark:bg-stone-800/80 sticky top-0">${heading}</div>
+    ${itemsHtml}
+    <button type="button" onmousedown="event.preventDefault(); setLocationMode('custom')"
+      class="w-full px-3.5 py-2.5 text-left bg-sandal-50/75 dark:bg-sandal-700/20 hover:bg-sandal-100 dark:hover:bg-sandal-700/35 text-xs sm:text-sm font-semibold text-sandal-700 dark:text-sandal-200 flex items-center justify-between cursor-pointer">
+      <span>🌏 Born outside a capital? Enter Custom Coordinates</span>
+      <span>→</span>
+    </button>
+  `;
+  dd.classList.remove('hidden');
+}
+
+function openCityDropdown() {
+  const input = document.getElementById('inputCitySearch');
+  const curId = document.getElementById('inputCity').value;
+  renderCityDropdown(curId && CAPITAL_MAP[curId] && input.value === CAPITAL_MAP[curId].display ? '' : input.value);
+}
+
+function onCitySearchInput() {
+  const val = document.getElementById('inputCitySearch').value;
+  document.getElementById('inputCity').value = '';
+  document.getElementById('clearCityBtn').classList.toggle('hidden', !val);
+  document.getElementById('selectedLngInfo').textContent = 'Select a capital from the list, or switch to Custom Coordinates';
+  renderCityDropdown(val);
+}
+
+function selectCapital(capId) {
+  const c = CAPITAL_MAP[capId];
+  if (!c) return;
+  document.getElementById('inputCity').value = c.id;
+  document.getElementById('inputCitySearch').value = c.display;
+  document.getElementById('clearCityBtn').classList.remove('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  const lngStr = c.lng >= 0 ? `${c.lng.toFixed(2)}°E` : `${Math.abs(c.lng).toFixed(2)}°W`;
+  document.getElementById('selectedLngInfo').innerHTML =
+    `<span class="text-stone-800 dark:text-stone-100 font-medium">${c.capital}</span> · ${lngStr} (${fmtUtcLabel(c.tz)})`;
+  showFormError('');
+}
+
+function clearCitySelection() {
+  document.getElementById('inputCity').value = '';
+  document.getElementById('inputCitySearch').value = '';
+  document.getElementById('clearCityBtn').classList.add('hidden');
+  document.getElementById('selectedLngInfo').textContent = 'Select a capital to match longitude & timezone';
+  document.getElementById('inputCitySearch').focus();
+  renderCityDropdown('');
+}
+
+function onCustomLngInput() {
+  const raw = document.getElementById('inputLongitude').value.trim();
+  const lng = parseFloat(raw);
+  if (isNaN(lng) || lng < -180 || lng > 180) return;
+  if (!APP_STATE.tzManuallySet) {
+    const estTz = Math.max(-12, Math.min(14, Math.round(lng / 15)));
+    const tzSel = document.getElementById('inputTzOffset');
+    if ([...tzSel.options].some(o => parseFloat(o.value) === estTz)) {
+      tzSel.value = String(estTz);
+    }
+  }
+}
+
+function onDateInputChange() {
+  showFormError('');
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  populateDayOptions(document.getElementById('inputDay').value);
+
+  if (APP_STATE.calendarType === 'lunar') {
+    const hint = document.getElementById('leapHintText');
+    const leapCb = document.getElementById('inputIsLeap');
+    if (yVal && typeof LunarYear !== 'undefined') {
+      try {
+        const leapM = LunarYear.fromYear(parseInt(yVal, 10)).getLeapMonth();
+        if (leapM > 0) {
+          hint.textContent = `${yVal} has a leap Month ${leapM}`;
+          if (mVal && parseInt(mVal, 10) !== leapM) leapCb.checked = false;
+        } else {
+          hint.textContent = `${yVal} has no leap month`;
+          leapCb.checked = false;
+        }
+      } catch (e) {}
+    } else {
+      hint.textContent = 'Select a lunar year first';
+    }
+  }
+}
+
+/* ============================================================================
+ * 5. Global True Solar Time & Astronomical Four Pillars Engine
+ * ============================================================================ */
+
+function makeStdUtcMs(y, m, d, h, mi, s = 0) {
+  return Date.UTC(y, m - 1, d, h, mi, s);
+}
+
+function msToParts(ms) {
+  const dt = new Date(ms);
+  return {
+    y: dt.getUTCFullYear(),
+    m: dt.getUTCMonth() + 1,
+    d: dt.getUTCDate(),
+    h: dt.getUTCHours(),
+    mi: dt.getUTCMinutes(),
+    s: dt.getUTCSeconds()
+  };
+}
+
+function fmtPartsEn(p, withSec = false) {
+  const base = `${MONTHS_EN[p.m - 1]} ${String(p.d).padStart(2, '0')}, ${p.y} · ${String(p.h).padStart(2, '0')}:${String(p.mi).padStart(2, '0')}`;
+  return withSec ? `${base}:${String(p.s).padStart(2, '0')}` : base;
+}
+
+function getDayOfYear(y, m, d) {
+  return Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+}
+
+function calcTrueSolarTime(stdParts, longitude, tzOffsetHours) {
+  const N = getDayOfYear(stdParts.y, stdParts.m, stdParts.d);
+  const B = (2 * Math.PI * (N - 81)) / 365;
+  const eotMin = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const stdMeridian = tzOffsetHours * 15;
+  const lngOffsetMin = (longitude - stdMeridian) * 4;
+  const totalOffsetMin = lngOffsetMin + eotMin;
+  const stdLocalMs = makeStdUtcMs(stdParts.y, stdParts.m, stdParts.d, stdParts.h, stdParts.mi, stdParts.s);
+  const tstMs = stdLocalMs + Math.round(totalOffsetMin * 60000);
+  // Convert exact birth instant to UTC+8 to align with lunar-javascript's astronomical Solar Term table
+  const utcMs = stdLocalMs - Math.round(tzOffsetHours * 3600000);
+  const utc8Ms = utcMs + 8 * 3600000;
+  return {
+    tstParts: msToParts(tstMs),
+    tstMs,
+    utcMs,
+    utc8Ms,
+    utc8Parts: msToParts(utc8Ms),
+    lngOffsetMin,
+    eotMin,
+    totalOffsetMin,
+    tzOffsetHours
+  };
+}
+
+function getExactJieListAround(year) {
+  const map = new Map();
+  for (let yy = year - 1; yy <= year + 1; yy++) {
+    const sampleLunar = Solar.fromYmd(yy, 6, 15).getLunar();
+    const table = sampleLunar.getJieQiTable();
+    for (const key in table) {
+      const normName = JIE_KEY_NORM[key];
+      if (!normName) continue;
+      const sol = table[key];
+      const ms = makeStdUtcMs(sol.getYear(), sol.getMonth(), sol.getDay(), sol.getHour(), sol.getMinute(), sol.getSecond());
+      const uid = `${sol.getYear()}-${normName}`;
+      if (!map.has(uid)) {
+        map.set(uid, {
+          name: normName,
+          year: sol.getYear(),
+          ms,
+          parts: { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay(), h: sol.getHour(), mi: sol.getMinute(), s: sol.getSecond() },
+          monthZhiIdx: JIE_TO_MONTH_ZHI[normName]
+        });
+      }
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.ms - b.ms);
+}
+
+function getDayGanZhiIndex(y, m, d) {
+  const a = Math.floor((14 - m) / 12);
+  const yy = y + 4800 - a;
+  const mm = m + 12 * a - 3;
+  const jdn = d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  const idx60 = ((jdn + 49) % 60 + 60) % 60;
+  return { ganIdx: idx60 % 10, zhiIdx: idx60 % 12, idx60 };
+}
+
+function getJiaZiIdx(ganIdx, zhiIdx) {
+  for (let i = 0; i < 60; i++) {
+    if (i % 10 === ganIdx && i % 12 === zhiIdx) return i;
+  }
+  return 0;
+}
+
+function getNaYinEn(ganIdx, zhiIdx) {
+  return NAYIN_30[Math.floor(getJiaZiIdx(ganIdx, zhiIdx) / 2)];
+}
+
+function getNaYinWx(ganIdx, zhiIdx) {
+  return NAYIN_WX_30[Math.floor(getJiaZiIdx(ganIdx, zhiIdx) / 2)];
+}
+
+function getTenGod(dmGanIdx, targetGanIdx) {
+  const dmWx = WX_IDX[STEM_WX[dmGanIdx]];
+  const tgWx = WX_IDX[STEM_WX[targetGanIdx]];
+  const samePol = (dmGanIdx % 2) === (targetGanIdx % 2);
+  const diff = (tgWx - dmWx + 5) % 5;
+  if (diff === 0) return samePol ? '比肩' : '劫財';
+  if (diff === 1) return samePol ? '食神' : '傷官';
+  if (diff === 2) return samePol ? '偏財' : '正財';
+  if (diff === 3) return samePol ? '七殺' : '正官';
+  return samePol ? '偏印' : '正印';
+}
+
+function getChangSheng(dmGanIdx, zhiIdx) {
+  const start = CHANGSHENG_START[dmGanIdx];
+  const isYang = dmGanIdx % 2 === 0;
+  const offset = isYang ? (zhiIdx - start + 12) % 12 : (start - zhiIdx + 12) % 12;
+  return CHANGSHENG_NAMES[offset];
+}
+
+function getXunKong(ganIdx, zhiIdx) {
+  const startZhi = (zhiIdx - ganIdx + 12) % 12;
+  return [(startZhi + 10) % 12, (startZhi + 11) % 12];
+}
+
+const isChong = (a, b) => Math.abs(a - b) === 6;
+const isChuanHai = (a, b) => [[0,7],[1,6],[2,5],[3,4],[8,11],[9,10]].some(p => (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+const isXing = (a, b) => {
+  if ((a===0&&b===3)||(a===3&&b===0)) return true;
+  if (a===b && [4,6,9,11].includes(a)) return true;
+  const s1 = [2,5,8], s2 = [1,7,10];
+  if (s1.includes(a)&&s1.includes(b)&&a!==b) return true;
+  if (s2.includes(a)&&s2.includes(b)&&a!==b) return true;
+  return false;
+};
+const isStemChong = (a, b) => [[0,6],[1,7],[2,8],[3,9]].some(p => (p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a));
+
+function detectTriads(zhiArr) {
+  const set = new Set(zhiArr);
+  const res = [];
+  if (set.has(2) && set.has(6) && set.has(10)) res.push({ name: 'Fire Triad', wx: 'Fire' });
+  if (set.has(8) && set.has(0) && set.has(4)) res.push({ name: 'Water Triad', wx: 'Water' });
+  if (set.has(5) && set.has(9) && set.has(1)) res.push({ name: 'Metal Triad', wx: 'Metal' });
+  if (set.has(11) && set.has(3) && set.has(7)) res.push({ name: 'Wood Triad', wx: 'Wood' });
+  return res;
+}
+
+function computeBaZiBase(stdParts, tstParts, gender, utc8Ms, tzOffsetHours) {
+  const birthUtc8Ms = utc8Ms;
+  const birthUtc8Parts = msToParts(birthUtc8Ms);
+
+  const jieList = getExactJieListAround(birthUtc8Parts.y);
+  let prevJie = null, nextJie = null;
+  for (let i = 0; i < jieList.length; i++) {
+    if (jieList[i].ms <= birthUtc8Ms) prevJie = jieList[i];
+    else { nextJie = jieList[i]; break; }
+  }
+
+  const fmtJieLocal = (jieObj) => {
+    const localMs = jieObj.ms - 8 * 3600000 + Math.round(tzOffsetHours * 3600000);
+    return `${fmtPartsEn(msToParts(localMs), true)} (${fmtUtcLabel(tzOffsetHours)})`;
+  };
+
+  let jieQiWarning = null;
+  if (prevJie && (birthUtc8Ms - prevJie.ms) <= 30 * 60 * 1000) {
+    const mins = Math.round((birthUtc8Ms - prevJie.ms) / 60000);
+    jieQiWarning = `Born just ${mins} minutes after the "${prevJie.name}" solar term boundary (${fmtJieLocal(prevJie)}). Your Month Pillar has been placed precisely into the new solar month.`;
+  } else if (nextJie && (nextJie.ms - birthUtc8Ms) <= 30 * 60 * 1000) {
+    const mins = Math.round((nextJie.ms - birthUtc8Ms) / 60000);
+    jieQiWarning = `Born just ${mins} minutes before the "${nextJie.name}" solar term boundary (${fmtJieLocal(nextJie)}). Your Month Pillar remains precisely in the preceding solar month.`;
+  }
+
+  const liChunThisYear = jieList.find(j => j.name === 'Start of Spring (Li Chun)' && j.year === birthUtc8Parts.y);
+  const baziYear = (liChunThisYear && birthUtc8Ms < liChunThisYear.ms) ? (birthUtc8Parts.y - 1) : birthUtc8Parts.y;
+  const yearGanIdx = ((baziYear - 4) % 10 + 10) % 10;
+  const yearZhiIdx = ((baziYear - 4) % 12 + 12) % 12;
+
+  const monthZhiIdx = prevJie.monthZhiIdx;
+  const yinGanStart = ((yearGanIdx % 5) * 2 + 2) % 10;
+  const monthGanIdx = (yinGanStart + (monthZhiIdx - 2 + 12) % 12) % 10;
+
+  // Fixed Early/Late Zi Hour rule: 23:00–23:59 keeps the same calendar Day Pillar
+  const dayBase = { y: tstParts.y, m: tstParts.m, d: tstParts.d };
+  const dayGZ = getDayGanZhiIndex(dayBase.y, dayBase.m, dayBase.d);
+  const dayGanIdx = dayGZ.ganIdx;
+  const dayZhiIdx = dayGZ.zhiIdx;
+
+  const hourZhiIdx = Math.floor((tstParts.h + 1) / 2) % 12;
+  const hourGanIdx = ((dayGanIdx % 5) * 2 + hourZhiIdx) % 10;
+  const xunKong = getXunKong(dayGanIdx, dayZhiIdx);
+
+  // Conception Pillar (Tai Yuan)
+  const taiYuanGan = (monthGanIdx + 1) % 10;
+  const taiYuanZhi = (monthZhiIdx + 3) % 12;
+  const taiYuanStr = `${STEMS[taiYuanGan]}${BRANCHES[taiYuanZhi]} (${getNaYinEn(taiYuanGan, taiYuanZhi)})`;
+
+  const rawPillars = [
+    { label: 'Year Pillar', ganIdx: yearGanIdx, zhiIdx: yearZhiIdx },
+    { label: 'Month Pillar', ganIdx: monthGanIdx, zhiIdx: monthZhiIdx },
+    { label: 'Day Pillar', ganIdx: dayGanIdx, zhiIdx: dayZhiIdx, isDay: true },
+    { label: 'Hour Pillar', ganIdx: hourGanIdx, zhiIdx: hourZhiIdx }
+  ];
+
+  const triadKey = (z) => [2,6,10].includes(z) ? 'Fire' : ([8,0,4].includes(z) ? 'Water' : ([5,9,1].includes(z) ? 'Metal' : 'Wood'));
+  const taiJiMap = { 0:[0,6], 1:[0,6], 2:[3,9], 3:[3,9], 4:[4,10,1,7], 5:[4,10,1,7], 6:[2,11], 7:[2,11], 8:[5,8], 9:[5,8] };
+  const huagaiMap = { 'Fire': 10, 'Water': 4, 'Metal': 1, 'Wood': 7 };
+  const tianYiMap = { 0:[1,7], 4:[1,7], 6:[1,7], 1:[0,8], 5:[0,8], 2:[11,9], 3:[11,9], 7:[6,2], 8:[3,5], 9:[3,5] };
+  const wenChangMap = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+  const yangRenMap = { 0:3, 2:6, 4:6, 6:9, 8:0 };
+  const yimaMap = { 'Fire': 8, 'Water': 2, 'Metal': 11, 'Wood': 5 };
+  const tianDeRule = {
+    2:{t:'g',v:3}, 3:{t:'z',v:8}, 4:{t:'g',v:8}, 5:{t:'g',v:7}, 6:{t:'z',v:11}, 7:{t:'g',v:0},
+    8:{t:'g',v:9}, 9:{t:'z',v:2}, 10:{t:'g',v:2}, 11:{t:'g',v:1}, 0:{t:'z',v:5}, 1:{t:'g',v:6}
+  };
+  const yueDeStem = { 'Fire': 2, 'Water': 8, 'Wood': 0, 'Metal': 6 }[triadKey(monthZhiIdx)];
+  const guChenZhi = [11,0,1].includes(yearZhiIdx) ? 2 : ([2,3,4].includes(yearZhiIdx) ? 5 : ([5,6,7].includes(yearZhiIdx) ? 8 : 11));
+  const guaSuZhi  = [11,0,1].includes(yearZhiIdx) ? 10 : ([2,3,4].includes(yearZhiIdx) ? 1 : ([5,6,7].includes(yearZhiIdx) ? 4 : 7));
+
+  const seasonTongzi = ([2,3,4].includes(monthZhiIdx) || [8,9,10].includes(monthZhiIdx)) ? [2, 0] : [3, 7, 4];
+  const yearNaYinWx = getNaYinWx(yearGanIdx, yearZhiIdx);
+  const nayinTongziMap = { 'Metal': [6, 3], 'Wood': [6, 3], 'Water': [9, 10], 'Fire': [9, 10], 'Earth': [4, 5] };
+  const nayinTongzi = nayinTongziMap[yearNaYinWx] || [];
+
+  const dharmaStarsMap = new Map();
+  const pillars = rawPillars.map((p, idx) => {
+    const zhiChar = BRANCHES[p.zhiIdx];
+    const hidden = HIDDEN_STEMS[zhiChar].map(st => {
+      const sIdx = STEMS.indexOf(st);
+      return { stem: st, wx: STEM_WX[sIdx], tenGod: getTenGod(dayGanIdx, sIdx) };
+    });
+    const tags = [];
+    const pushTag = (name) => {
+      if (!tags.includes(name)) tags.push(name);
+      if (!dharmaStarsMap.has(name)) dharmaStarsMap.set(name, new Set());
+      dharmaStarsMap.get(name).add(`${p.label.replace(' Pillar', '')} (${BRANCHES_EN[p.zhiIdx].split(' ')[0]})`);
+    };
+
+    if ((idx === 2 || idx === 3) && (seasonTongzi.includes(p.zhiIdx) || nayinTongzi.includes(p.zhiIdx))) pushTag('Tongzi (Innocent Heart)');
+    if (taiJiMap[dayGanIdx].includes(p.zhiIdx) || taiJiMap[yearGanIdx].includes(p.zhiIdx)) pushTag('Taiji Nobleman');
+    if (huagaiMap[triadKey(yearZhiIdx)] === p.zhiIdx || huagaiMap[triadKey(dayZhiIdx)] === p.zhiIdx) pushTag('Canopy Star (Huagai)');
+    if (tianYiMap[dayGanIdx].includes(p.zhiIdx) || tianYiMap[yearGanIdx].includes(p.zhiIdx)) pushTag('Heavenly Nobleman');
+    if (wenChangMap[dayGanIdx] === p.zhiIdx || wenChangMap[yearGanIdx] === p.zhiIdx) pushTag('Academic Star (Wenchang)');
+    const td = tianDeRule[monthZhiIdx];
+    if (td && ((td.t === 'g' && p.ganIdx === td.v) || (td.t === 'z' && p.zhiIdx === td.v))) pushTag('Heavenly Virtue');
+    if (p.ganIdx === yueDeStem) pushTag('Monthly Virtue');
+    if (yangRenMap[dayGanIdx] === p.zhiIdx) pushTag('Blade Star (Yangren)');
+    if (yimaMap[triadKey(yearZhiIdx)] === p.zhiIdx || yimaMap[triadKey(dayZhiIdx)] === p.zhiIdx) pushTag('Traveling Horse');
+    if (!p.isDay && xunKong.includes(p.zhiIdx)) pushTag('Emptiness Void (Kongwang)');
+    if (p.zhiIdx === guChenZhi || p.zhiIdx === guaSuZhi) pushTag('Solitude Star');
+
+    const tgKey = p.isDay ? '日主' : getTenGod(dayGanIdx, p.ganIdx);
+    return {
+      ...p,
+      gan: STEMS[p.ganIdx],
+      zhi: zhiChar,
+      ganEn: STEMS_EN[p.ganIdx],
+      zhiEn: BRANCHES_EN[p.zhiIdx],
+      ganWx: STEM_WX[p.ganIdx],
+      zhiWx: BRANCH_WX[p.zhiIdx],
+      tenGod: tgKey,
+      tenGodEn: TENGOD_EN[tgKey],
+      changSheng: getChangSheng(dayGanIdx, p.zhiIdx),
+      hidden,
+      naYin: getNaYinEn(p.ganIdx, p.zhiIdx),
+      tags
+    };
+  });
+
+  const dharmaStars = new Set(dharmaStarsMap.keys());
+
+  // Weighted Five Elements balance
+  const wxWeight = { 'Wood': 0, 'Fire': 0, 'Earth': 0, 'Metal': 0, 'Water': 0 };
+  const branchWeights = [12, 42, 18, 12];
+  const stemWeights = [4, 5, 3, 4];
+
+  pillars.forEach((p, idx) => {
+    wxWeight[p.ganWx] += stemWeights[idx];
+    const bw = branchWeights[idx];
+    const ratios = p.hidden.length === 1 ? [1.0] : (p.hidden.length === 2 ? [0.72, 0.28] : [0.62, 0.24, 0.14]);
+    p.hidden.forEach((h, hi) => { wxWeight[h.wx] += bw * ratios[hi]; });
+  });
+
+  const natalBranches = pillars.map(p => p.zhiIdx);
+  const natalTriads = detectTriads(natalBranches);
+  natalTriads.forEach(t => { wxWeight[t.wx] += 10; });
+
+  const totalW = Object.values(wxWeight).reduce((a, b) => a + b, 0);
+  const wxPct = {};
+  let wxPctSum = 0;
+  WX_ORDER.forEach(w => {
+    wxPct[w] = Math.round((wxWeight[w] / totalW) * 100);
+    wxPctSum += wxPct[w];
+  });
+  if (wxPctSum !== 100) {
+    const topWx = WX_ORDER.slice().sort((a, b) => wxWeight[b] - wxWeight[a])[0];
+    wxPct[topWx] += (100 - wxPctSum);
+  }
+
+  const dmWx = STEM_WX[dayGanIdx];
+  const resWx = WX_ORDER[(WX_IDX[dmWx] + 4) % 5];
+  const outWx = WX_ORDER[(WX_IDX[dmWx] + 1) % 5];
+  const weaWx = WX_ORDER[(WX_IDX[dmWx] + 2) % 5];
+  const offWx = WX_ORDER[(WX_IDX[dmWx] + 3) % 5];
+
+  let supportScore = (wxWeight[dmWx] + wxWeight[resWx]) / totalW * 100;
+  let dryEarthPts = 0, wetEarthPts = 0;
+  pillars.forEach((p, idx) => {
+    const earthInP = p.hidden.reduce((acc, h, hi) => {
+      const ratios = p.hidden.length === 1 ? [1.0] : (p.hidden.length === 2 ? [0.72, 0.28] : [0.62, 0.24, 0.14]);
+      return h.wx === 'Earth' ? acc + branchWeights[idx] * ratios[hi] : acc;
+    }, 0);
+    if (p.zhi === '未' || p.zhi === '戌') dryEarthPts += earthInP;
+    if (p.zhi === '辰' || p.zhi === '丑') wetEarthPts += earthInP;
+  });
+
+  const isSummer = [5, 6, 7].includes(monthZhiIdx);
+  const isWinter = [11, 0, 1].includes(monthZhiIdx);
+  const isSpring = [2, 3, 4].includes(monthZhiIdx);
+  const isAutumn = [8, 9, 10].includes(monthZhiIdx);
+
+  if (dmWx === 'Fire') {
+    if (dryEarthPts > 0) supportScore += (dryEarthPts / totalW) * 100 * 0.52;
+    if (wetEarthPts > 0) supportScore -= (wetEarthPts / totalW) * 100 * 0.25;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 6.5;
+  } else if (dmWx === 'Water') {
+    if (wetEarthPts > 0) supportScore += (wetEarthPts / totalW) * 100 * 0.50;
+    if (dryEarthPts > 0) supportScore -= (dryEarthPts / totalW) * 100 * 0.28;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 6.0;
+  } else if (dmWx === 'Metal') {
+    if (dryEarthPts > 0 && (isSummer || wxPct['Fire'] >= 24)) supportScore -= (dryEarthPts / totalW) * 100 * 0.45;
+    if (wetEarthPts > 0 && !isWinter) supportScore += (wetEarthPts / totalW) * 100 * 0.20;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 5.5;
+  } else if (dmWx === 'Wood') {
+    if (natalBranches.includes(4)) supportScore += 3.5;
+    if (pillars[1].changSheng === '臨官' || pillars[1].changSheng === '帝旺') supportScore += 5.5;
+  } else if (dmWx === 'Earth') {
+    if (isSummer && dryEarthPts > 0) supportScore += 4.5;
+    if (isWinter && wetEarthPts > 0) supportScore -= 3.0;
+  }
+
+  let strengthTier = 'Balanced';
+  if (supportScore < 36) strengthTier = 'Gentle';
+  else if (supportScore < 45) strengthTier = 'Moderately Gentle';
+  else if (supportScore < 52) strengthTier = 'Balanced';
+  else if (supportScore < 62) strengthTier = 'Moderately Strong';
+  else strengthTier = 'Strong';
+
+  const tgFreq = {};
+  const hiddenTgFreq = {};
+  pillars.forEach((p, idx) => {
+    if (!p.isDay) tgFreq[p.tenGod] = (tgFreq[p.tenGod] || 0) + (idx === 1 ? 2.2 : 1.5);
+    p.hidden.forEach((h, hi) => {
+      const w = (idx === 1 ? 2.8 : 1.4) * (hi === 0 ? 1.0 : (hi === 1 ? 0.45 : 0.25));
+      tgFreq[h.tenGod] = (tgFreq[h.tenGod] || 0) + w;
+      hiddenTgFreq[h.tenGod] = (hiddenTgFreq[h.tenGod] || 0) + w;
+    });
+  });
+
+  let clashCount = 0;
+  let dayBranchClashed = false;
+  for (let i = 0; i < 4; i++) {
+    for (let j = i + 1; j < 4; j++) {
+      const a = pillars[i].zhiIdx, b = pillars[j].zhiIdx;
+      if (isChong(a, b)) {
+        clashCount += 2;
+        if (i === 2 || j === 2) dayBranchClashed = true;
+      } else if (isXing(a, b) || isChuanHai(a, b)) {
+        clashCount += 1;
+        if (i === 2 || j === 2) dayBranchClashed = true;
+      }
+    }
+  }
+  const hasTianMen = natalBranches.includes(10) && natalBranches.includes(11);
+  const hasXuOrHai = natalBranches.includes(10) || natalBranches.includes(11);
+  const siKuPillars = pillars.filter(p => [1, 4, 7, 10].includes(p.zhiIdx)).map(p => `${p.label.replace(' Pillar', '')} (${BRANCHES_EN[p.zhiIdx].split(' ')[0]})`);
+  const siKuCount = siKuPillars.length;
+
+  // 10-Year Life Cycles (Da Yun)
+  const isYangYear = yearGanIdx % 2 === 0;
+  const isForward = (isYangYear && gender === 'male') || (!isYangYear && gender === 'female');
+  const targetJie = isForward ? nextJie : prevJie;
+  const diffMin = Math.abs(targetJie.ms - birthUtc8Ms) / 60000;
+  let totalLunarDays = Math.round(diffMin / 12.0);
+  let startYears = Math.floor(totalLunarDays / 360);
+  let remDays = totalLunarDays % 360;
+  let startMonths = Math.floor(remDays / 30);
+  let startDays = remDays % 30;
+  if (startDays >= 30) { startDays -= 30; startMonths++; }
+  if (startMonths >= 12) { startMonths -= 12; startYears++; }
+
+  const exactStartDate = new Date(Date.UTC(stdParts.y + startYears, stdParts.m - 1 + startMonths, stdParts.d + startDays));
+  const firstDayunYear = exactStartDate.getUTCFullYear();
+  const curYear = new Date().getFullYear();
+
+  const allDayun = [];
+  let curDayun = null;
+  for (let i = 1; i <= 10; i++) {
+    const step = isForward ? i : -i;
+    const gIdx = (monthGanIdx + step + 120) % 10;
+    const zIdx = (monthZhiIdx + step + 120) % 12;
+    const sYear = firstDayunYear + (i - 1) * 10;
+    const eYear = sYear + 9;
+    const sAge = sYear - stdParts.y + 1;
+    const eAge = eYear - stdParts.y + 1;
+    let dyClash = 0;
+    pillars.forEach(p => {
+      if (isStemChong(gIdx, p.ganIdx) && isChong(zIdx, p.zhiIdx)) dyClash += 2;
+      else if (isChong(zIdx, p.zhiIdx) || isXing(zIdx, p.zhiIdx) || isChuanHai(zIdx, p.zhiIdx)) dyClash += 1;
+    });
+
+    const mainHiddenStem = HIDDEN_STEMS[BRANCHES[zIdx]][0];
+    const zhiMainGod = getTenGod(dayGanIdx, STEMS.indexOf(mainHiddenStem));
+    const dyStars = [];
+    if (huagaiMap[triadKey(yearZhiIdx)] === zIdx || huagaiMap[triadKey(dayZhiIdx)] === zIdx) dyStars.push('Canopy Star (Huagai)');
+    if (taiJiMap[dayGanIdx].includes(zIdx) || taiJiMap[yearGanIdx].includes(zIdx)) dyStars.push('Taiji Nobleman');
+    if (tianYiMap[dayGanIdx].includes(zIdx) || tianYiMap[yearGanIdx].includes(zIdx)) dyStars.push('Heavenly Nobleman');
+    if (xunKong.includes(zIdx)) dyStars.push('Emptiness Void (Kongwang)');
+
+    const dyObj = {
+      step: i,
+      ganIdx: gIdx, zhiIdx: zIdx,
+      zhi: BRANCHES[zIdx],
+      pillar: `${STEMS[gIdx]}${BRANCHES[zIdx]}`,
+      pillarEn: `${STEMS_EN[gIdx].split(' (')[0]} ${BRANCHES_EN[zIdx].split(' (')[0]}`,
+      tenGod: getTenGod(dayGanIdx, gIdx),
+      zhiMainGod,
+      startYear: sYear, endYear: eYear,
+      sAge, eAge,
+      dyClash,
+      dyStars,
+      isPressured: dyClash >= 2,
+      isCurrent: curYear >= sYear && curYear <= eYear,
+      ganWx: STEM_WX[gIdx], zhiWx: BRANCH_WX[zIdx]
+    };
+    allDayun.push(dyObj);
+    if (dyObj.isCurrent) curDayun = dyObj;
+  }
+  if (!curDayun) {
+    curDayun = curYear < allDayun[0].startYear ? { ...allDayun[0], notStarted: true } : allDayun[allDayun.length - 1];
+  }
+
+  return {
+    pillars, dmGanIdx: dayGanIdx, dmWx,
+    dayPillar: STEMS[dayGanIdx] + BRANCHES[dayZhiIdx],
+    dayMasterEn: `${STEMS_EN[dayGanIdx].split(' (')[0]} · ${BRANCHES_EN[dayZhiIdx].split(' (')[0]}`,
+    zodiac: ZODIACS_EN[yearZhiIdx], xunKong: xunKong.map(i => BRANCHES_EN[i].split(' (')[0]).join(' / '),
+    taiYuanStr, wxPct, strengthTier, supportScore, tgFreq, hiddenTgFreq,
+    dharmaStars, dharmaStarsMap, clashCount, dayBranchClashed,
+    hasTianMen, hasXuOrHai, siKuCount, siKuPillars, natalTriads,
+    isSummer, isWinter, isSpring, isAutumn,
+    jieQiWarning, curDayun, allDayun,
+    relWx: { resWx, outWx, weaWx, offWx }
+  };
+}
+
+/* ============================================================================
+ * 6. Buddhist Practice Readiness, Deep Habits & Tradition Matching Engine
+ * ============================================================================ */
+
+function computeBuddhistGuide(bazi) {
+  const getTG = (k) => bazi.tgFreq[k] || 0;
+  const getHidTG = (k) => bazi.hiddenTgFreq[k] || 0;
+  const hasStar = (s) => bazi.dharmaStars.has(s);
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+
+  const zhengYin  = getTG('正印');
+  const pianYin   = getTG('偏印');
+  const yinTotal  = zhengYin + pianYin;
+  const shiShen   = getTG('食神');
+  const shangGuan = getTG('傷官');
+  const shiShang  = shiShen + shangGuan;
+  const zhengGuan = getTG('正官');
+  const qiSha     = getTG('七殺');
+  const zhengCai  = getTG('正財');
+  const pianCai   = getTG('偏財');
+  const caiTotal  = zhengCai + pianCai;
+  const biJian    = getTG('比肩');
+  const jieCai    = getTG('劫財');
+  const biJie     = biJian + jieCai;
+
+  const isWeak = bazi.strengthTier === 'Gentle' || bazi.strengthTier === 'Moderately Gentle';
+  const isStrong = bazi.strengthTier === 'Strong' || bazi.strengthTier === 'Moderately Strong';
+  const isHotDry = (bazi.wxPct['Fire'] + bazi.wxPct['Earth'] >= 54 || (bazi.isSummer && bazi.wxPct['Fire'] >= 26)) && bazi.wxPct['Water'] <= 20;
+  const isColdWet = (bazi.isWinter && bazi.wxPct['Fire'] <= 18) || (bazi.wxPct['Water'] >= 34 && bazi.wxPct['Fire'] <= 15);
+  const isEarthHeavy = bazi.wxPct['Earth'] >= 30;
+  const isMetalWood = bazi.wxPct['Metal'] >= 25 && bazi.wxPct['Wood'] >= 23 && bazi.wxPct['Water'] <= 14;
+  const isWaterFire = bazi.wxPct['Water'] >= 24 && bazi.wxPct['Fire'] >= 24;
+
+  // 1. 5-Axis Contemplative Profile
+  const intuition = clamp(
+    42 + pianYin * 9.2 + shiShang * 4.5 + (hasStar('Canopy Star (Huagai)') ? 9 : 0) + (hasStar('Taiji Nobleman') ? 9 : 0) + (hasStar('Tongzi (Innocent Heart)') ? 7 : 0) + (hasStar('Emptiness Void (Kongwang)') ? 6 : 0) + (bazi.hasTianMen ? 6 : 0) + (bazi.wxPct['Water'] >= 20 && bazi.wxPct['Wood'] >= 20 ? 5 : 0),
+    36, 96
+  );
+  const analysis = clamp(
+    42 + (shangGuan >= 1.5 && yinTotal >= 1.5 ? 14 : 0) + zhengGuan * 5 + pianYin * 4.5 + (hasStar('Academic Star (Wenchang)') ? 11 : 0) + (bazi.wxPct['Metal'] >= 22 ? 9 : 0) + (bazi.wxPct['Water'] >= 20 ? 6 : 0) - (isHotDry ? 4 : 0),
+    36, 96
+  );
+  const stillness = clamp(
+    46 + zhengYin * 7 + zhengGuan * 5 + (bazi.wxPct['Earth'] >= 20 && bazi.wxPct['Earth'] <= 34 ? 8 : 0) + (hasStar('Canopy Star (Huagai)') ? 8 : 0) + (hasStar('Tongzi (Innocent Heart)') ? 5 : 0) + (hasStar('Solitude Star') ? 7 : 0) - bazi.clashCount * 5 - (isHotDry ? 7 : 0) - (hasStar('Traveling Horse') ? 5 : 0),
+    34, 95
+  );
+  const compassion = clamp(
+    44 + zhengYin * 7.5 + shiShen * 7 + (hasStar('Heavenly Nobleman') ? 8 : 0) + (hasStar('Heavenly Virtue') ? 9 : 0) + (hasStar('Monthly Virtue') ? 8 : 0) + (bazi.wxPct['Wood'] >= 20 ? 6 : 0) + (bazi.wxPct['Fire'] >= 18 && bazi.wxPct['Fire'] <= 34 ? 5 : 0) + (isStrong ? 5 : 0),
+    36, 96
+  );
+  const transformation = clamp(
+    38 + qiSha * 9 + shangGuan * 5.5 + (hasStar('Blade Star (Yangren)') ? 12 : 0) + (hasStar('Traveling Horse') ? 7 : 0) + bazi.clashCount * 6 + (isWaterFire ? 9 : 0) + (isStrong ? 6 : 0),
+    34, 96
+  );
+
+  const radar = [
+    { key: 'intuition', label: 'Direct Insight', score: intuition },
+    { key: 'analysis', label: 'Analytical Clarity', score: analysis },
+    { key: 'stillness', label: 'Inner Stillness', score: stillness },
+    { key: 'compassion', label: 'Active Compassion', score: compassion },
+    { key: 'transformation', label: 'Transformative Drive', score: transformation }
+  ];
+
+  // 2. Overall Readiness Index (Deep Conditioning + Present Conditions, independent of 5-axis mean)
+  let pastSeedScore = 0;
+  pastSeedScore += Math.min(12, getHidTG('正印') * 3.5 + getHidTG('偏印') * 4.5 + getHidTG('食神') * 2.0);
+  if (hasStar('Tongzi (Innocent Heart)')) pastSeedScore += 5.0;
+  if (hasStar('Canopy Star (Huagai)')) pastSeedScore += 5.0;
+  if (hasStar('Taiji Nobleman')) pastSeedScore += 5.0;
+  if (hasStar('Heavenly Virtue') || hasStar('Monthly Virtue')) pastSeedScore += 4.5;
+  if (hasStar('Emptiness Void (Kongwang)') || hasStar('Solitude Star')) pastSeedScore += 3.0;
+  if (bazi.hasTianMen) pastSeedScore += 4.5;
+  else if (bazi.hasXuOrHai) pastSeedScore += 2.0;
+  if (bazi.siKuCount >= 2) pastSeedScore += 3.5;
+  pastSeedScore = Math.min(26, pastSeedScore);
+
+  let presentScore = 0;
+  presentScore += Math.min(10, yinTotal * 2.2 + (zhengGuan >= 1.5 && zhengYin >= 1.5 ? 2.5 : 0));
+  if ((bazi.wxPct['Water'] >= 18 && bazi.wxPct['Wood'] >= 18) || (bazi.wxPct['Metal'] >= 18 && bazi.wxPct['Water'] >= 18)) presentScore += 4;
+  else if (bazi.strengthTier === 'Balanced') presentScore += 3.5;
+  else if (!isHotDry && !isColdWet) presentScore += 2;
+
+  if (bazi.curDayun) {
+    const dyYin = bazi.curDayun.tenGod === '正印' || bazi.curDayun.tenGod === '偏印' || bazi.curDayun.zhiMainGod === '正印' || bazi.curDayun.zhiMainGod === '偏印';
+    if (dyYin) presentScore += 4;
+    if (bazi.curDayun.dyStars.includes('Canopy Star (Huagai)') || bazi.curDayun.dyStars.includes('Taiji Nobleman')) presentScore += 3;
+    if (bazi.curDayun.isPressured) presentScore += 2;
+  }
+  if (bazi.clashCount >= 1 && bazi.clashCount <= 4) presentScore += 2;
+
+  const worldlyRatio = caiTotal + biJie;
+  let worldlyPull = 0;
+  if (caiTotal >= 4.2 && yinTotal < 1.2) worldlyPull += 8;
+  if (worldlyRatio >= 7.5 && yinTotal < 1.6) worldlyPull += 6;
+  if (bazi.clashCount >= 3 && yinTotal < 1.5) worldlyPull += 3;
+
+  const overallScore = clamp(52 + pastSeedScore + presentScore - worldlyPull, 60, 95);
+  const isMeritFirst = (overallScore < 70) || (pastSeedScore < 9 && worldlyRatio >= 6.8 && yinTotal < 1.4);
+
+  let overallEval = {
+    level: 'Clear & Steady · Natural Step-by-Step Growth',
+    note: 'Combining your deep baseline tendencies with your current life rhythm, you have both grounded focus and genuine openness to contemplative ideas. Short, consistent moments of reading and quiet reflection will pay off steadily.'
+  };
+  if (isMeritFirst) {
+    overallEval = {
+      level: 'Action-Focused Season · Cultivate Kindness First',
+      note: 'Right now your energy is heavily engaged in building a life, career, and relationships, so sitting through dense philosophy may feel forced. That is completely fine—your most effective practice today is active goodwill, integrity, and generosity. As your foundation strengthens, stillness will come naturally.'
+    };
+  } else if (overallScore >= 86) {
+    overallEval = {
+      level: 'Deep Contemplative Roots · Quick Resonance',
+      note: 'Both your deeper conditioning and present cycle point to strong natural affinity for self-inquiry. Once you find a clear, authentic method, you are likely to feel its calming, clarifying effect remarkably quickly.'
+    };
+  } else if (worldlyRatio >= 5.2 || compassion >= 78) {
+    overallEval = {
+      level: 'Practice in the Marketplace · Growth Through Engagement',
+      note: 'Your best training ground is not a remote monastery—it is right inside work, family, and helping others. Bringing mindfulness and warmth into everyday responsibility will expand both your clarity and resilience.'
+    };
+  }
+
+  let rootTier = {
+    label: 'Steady & Inquiring',
+    badgeCls: 'bg-zen-100 text-zen-800 dark:bg-zen-900/60 dark:text-zen-200 border border-zen-200 dark:border-zen-700',
+    isMeritFirst: false
+  };
+  if (isMeritFirst) {
+    rootTier = {
+      label: 'Active Life · Goodwill First',
+      badgeCls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-200 dark:border-amber-700',
+      isMeritFirst: true
+    };
+  } else if (overallScore >= 86) {
+    rootTier = {
+      label: 'Deep Contemplative Affinity',
+      badgeCls: 'bg-plum-100 text-plum-800 dark:bg-plum-900/60 dark:text-plum-200 border border-plum-200 dark:border-plum-700',
+      isMeritFirst: false
+    };
+  } else if (worldlyRatio >= 5.2 || compassion >= 78) {
+    rootTier = {
+      label: 'Engaged Mindfulness',
+      badgeCls: 'bg-sandal-100 text-sandal-700 dark:bg-sandal-700/35 dark:text-sandal-200 border border-sandal-200 dark:border-sandal-700',
+      isMeritFirst: false
+    };
+  }
+
+  // 3. Key Life Windows for Deepening Contemplative Practice
+  const candidateWindows = bazi.allDayun
+    .filter(d => d.eAge >= 18 && d.sAge <= 76)
+    .map(d => {
+      let pts = 0;
+      const reasons = [];
+      const isYinStem = d.tenGod === '正印' || d.tenGod === '偏印';
+      const isYinBranch = d.zhiMainGod === '正印' || d.zhiMainGod === '偏印';
+      if (isYinStem || isYinBranch) {
+        pts += isYinStem && isYinBranch ? 26 : 18;
+        reasons.push('a naturally reflective decade where good books, mentors, and quiet curiosity tend to surface');
+      }
+      if (d.dyStars.includes('Canopy Star (Huagai)') || d.dyStars.includes('Taiji Nobleman')) {
+        pts += 15;
+        reasons.push('heightened interest in big-picture meaning and inner clarity');
+      }
+      if (d.dyStars.includes('Emptiness Void (Kongwang)') || d.dyStars.includes('Heavenly Nobleman')) {
+        pts += 10;
+        reasons.push(d.dyStars.includes('Heavenly Nobleman') ? 'strong likelihood of meeting a grounded teacher or supportive community' : 'a natural loosening of attachment to status and outcomes');
+      }
+      if (d.zhi === '戌' || d.zhi === '亥') {
+        pts += 11;
+        reasons.push('deeper emotional maturity that supports sustained meditation');
+      } else if (['辰', '丑', '未'].includes(d.zhi)) {
+        pts += 7;
+        reasons.push('a grounding period suited to steady, unhurried inner work');
+      }
+      if (d.dyClash >= 2) {
+        pts += 13;
+        reasons.push('meaningful life transitions that often spark a turning inward for lasting stability');
+      }
+      if (d.tenGod === '食神' || d.tenGod === '傷官') {
+        pts += 8;
+        reasons.push('expressive sensitivity that absorbs contemplative wisdom intuitively');
+      }
+      if (d.sAge >= 24 && d.sAge <= 62) pts += 5;
+
+      const reasonText = reasons.length > 0
+        ? 'Marked by ' + reasons.slice(0, 2).join(', along with ') + '.'
+        : 'A relatively steady decade well suited to maintaining simple daily mindfulness and kindness.';
+
+      return { ...d, pts, reasonText };
+    });
+
+  const topAgeWindows = candidateWindows
+    .sort((a, b) => b.pts - a.pts)
+    .slice(0, 2)
+    .sort((a, b) => a.sAge - b.sAge);
+
+  // 4. Deep Habit Pattern (Vāsanā / Conditioned Tendency) & Daily Antidote
+  let deepHabit = {
+    title: 'Mental overload and rehearsing worst-case scenarios',
+    remedyKey: 'simplify',
+    habitDesc: 'Even when you look calm on the outside, your mind tends to run background simulations—worrying for everyone and planning three steps ahead until you feel quietly exhausted.',
+    antidote: 'Practice deliberate simplification: focus strictly on the single step in front of you. When your mind starts spiraling, exhale slowly and anchor on one physical sensation or a calm mental phrase.'
+  };
+
+  if (isHotDry || (qiSha >= 2.6 && bazi.wxPct['Fire'] >= 24)) {
+    deepHabit = {
+      title: 'Impatience, pushing too hard, and sudden flares of frustration',
+      remedyKey: 'cool_patience',
+      habitDesc: 'You bring admirable courage and decisiveness, but underneath sits a low tolerance for delays, inefficiency, or feeling unheard—causing heat and frustration to spike quickly.',
+      antidote: 'Practice the "3-second cool-down": when irritation rises, pause silently for three seconds and lengthen your exhale before replying. Catching that tiny gap is real mental mastery.'
+    };
+  } else if (isEarthHeavy || biJie >= 4.2) {
+    deepHabit = {
+      title: 'Holding tightly to fixed views and struggling to let go',
+      remedyKey: 'let_go',
+      habitDesc: 'Your loyalty, endurance, and strong principles are real assets, yet they can harden into stubbornness—making it surprisingly hard to drop an argument, grievance, or rigid expectation.',
+      antidote: 'Practice intentional yielding: once a day, let someone else have their way on a low-stakes detail without debating it, and notice the physical lightness of not needing to win.'
+    };
+  } else if (isColdWet || (isWeak && bazi.curDayun && bazi.curDayun.isPressured)) {
+    deepHabit = {
+      title: 'High sensitivity and absorbing stress internally',
+      remedyKey: 'grounding',
+      habitDesc: 'You pick up subtle emotional shifts quickly. Under heavy pressure, you may replay casual remarks, doubt yourself, and feel depleted before anyone else notices.',
+      antidote: 'Practice steady self-care: remind yourself that not every tense mood around you is yours to fix. Prioritize sleep, morning daylight, and a gentle, predictable 5-minute grounding routine.'
+    };
+  } else if (isMetalWood || bazi.clashCount >= 2) {
+    deepHabit = {
+      title: 'Inner tug-of-war between high standards and wanting freedom',
+      remedyKey: 'harmonize',
+      habitDesc: 'Part of you craves independence and breakthroughs while another part demands perfection and order—creating inner friction and occasional sharpness with the people closest to you.',
+      antidote: 'Practice "good enough" warmth: allow yourself and loved ones to be 80% rather than 100%. When an inner critique forms, try replacing judgment with one curious, compassionate question.'
+    };
+  } else if (caiTotal >= 4.0) {
+    deepHabit = {
+      title: 'Staying constantly busy and tying peace to external results',
+      remedyKey: 'detachment',
+      habitDesc: 'You have strong practical drive and social awareness, which easily fills your calendar with goals, errands, and obligations—leaving almost no unscheduled quiet space.',
+      antidote: 'Practice daily white space: protect 5 screen-free minutes before bed where nothing needs to be optimized, solved, or measured—just resting in simple presence.'
+    };
+  }
+
+  deepHabit.relationNote = bazi.dayBranchClashed
+    ? ' (In close partnerships, you may also encounter vivid mirrors that test your patience—treating relational friction as practice in listening and kindness turns it into deep growth.)'
+    : '';
+
+  // 5. Silent Internal Tradition & School Ranking (Never shown as numbers or tiers)
+  const scoreMap = {};
+  const reasonMap = {};
+  const scoreSchool = (id, affinityPts, remedyPts, starPts, reasonStr) => {
+    scoreMap[id] = Math.round(affinityPts * 0.45 + remedyPts * 0.35 + starPts * 0.20);
+    reasonMap[id] = reasonStr;
+  };
+
+  scoreSchool(
+    'theravada_vipassana',
+    52 + zhengGuan * 7.5 + (bazi.wxPct['Metal'] >= 20 ? 12 : 0) + (analysis >= 70 ? 10 : 0) + (isWeak ? 8 : 0),
+    50 + (deepHabit.remedyKey === 'cool_patience' || deepHabit.remedyKey === 'simplify' ? 22 : 10) + (bazi.clashCount >= 2 ? 12 : 0),
+    55 + (hasStar('Academic Star (Wenchang)') ? 10 : 0) + (hasStar('Solitude Star') ? 12 : 0) + (bazi.curDayun && bazi.curDayun.isPressured ? 10 : 0),
+    'Its clear, unembellished instructions fit your practical temperament and use direct breath awareness to settle mental noise quickly.'
+  );
+  scoreSchool(
+    'theravada_forest',
+    52 + shiShen * 8.5 + zhengYin * 6 + (bazi.wxPct['Wood'] >= 20 ? 10 : 0) + (bazi.wxPct['Earth'] >= 20 ? 8 : 0),
+    50 + (deepHabit.remedyKey === 'harmonize' || deepHabit.remedyKey === 'detachment' ? 22 : 12) + (isMeritFirst ? 18 : 0),
+    55 + (hasStar('Heavenly Virtue') || hasStar('Monthly Virtue') ? 14 : 0) + (hasStar('Tongzi (Innocent Heart)') ? 8 : 0) + (hasStar('Traveling Horse') ? 6 : 0),
+    'Its relaxed, down-to-earth warmth—combined with Loving-Kindness (Mettā)—gently unwinds hidden tension right inside ordinary daily life.'
+  );
+
+  scoreSchool(
+    'mahayana_zhenyan',
+    48 + qiSha * 8.8 + (compassion >= 76 && transformation >= 74 ? 22 : 0) + (isHotDry || isWaterFire ? 14 : 0) + (bazi.dayPillar === '丙戌' ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'cool_patience' || deepHabit.remedyKey === 'harmonize' || deepHabit.remedyKey === 'let_go' ? 22 : 10),
+    52 + (hasStar('Blade Star (Yangren)') ? 14 : 0) + (hasStar('Canopy Star (Huagai)') ? 10 : 0) + (hasStar('Heavenly Virtue') || hasStar('Monthly Virtue') ? 12 : 0) + (hasStar('Tongzi (Innocent Heart)') ? 10 : 0) + (bazi.siKuCount >= 2 ? 8 : 0),
+    'Your chart pairs strong empathy with high transformative energy. Forcing passive silence can feel stifling, whereas Shingon/Tangmi and Chan-Esoteric methods channel sound, breath, and focus directly into clear calm.'
+  );
+  scoreSchool(
+    'mahayana_chan',
+    50 + pianYin * 10 + shangGuan * 7.5 + shiShen * 4 + (intuition >= 74 ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'harmonize' ? 22 : 10) + (isEarthHeavy ? 8 : 0),
+    52 + (hasStar('Canopy Star (Huagai)') ? 14 : 0) + (hasStar('Taiji Nobleman') ? 14 : 0) + (hasStar('Emptiness Void (Kongwang)') ? 10 : 0) + (hasStar('Tongzi (Innocent Heart)') ? 8 : 0) + (bazi.hasTianMen ? 10 : 0),
+    'Your intuitive, independent streak resonates naturally with Zen\'s directness—skipping heavy dogma to look straight at your own awareness.'
+  );
+  scoreSchool(
+    'mahayana_pureland',
+    52 + zhengYin * 8.5 + (bazi.wxPct['Earth'] >= 22 ? 12 : 0) + (isWeak ? 14 : 0),
+    52 + (deepHabit.remedyKey === 'simplify' || deepHabit.remedyKey === 'grounding' ? 26 : 10) + (isMeritFirst ? 18 : 0),
+    54 + (hasStar('Heavenly Nobleman') ? 12 : 0) + (hasStar('Heavenly Virtue') ? 12 : 0) + (hasStar('Monthly Virtue') ? 12 : 0) + (bazi.curDayun && bazi.curDayun.isPressured ? 12 : 0),
+    'Effortless and deeply stabilizing—using one rhythmic mental anchor gives an overworked or stressed mind an immediate place to rest.'
+  );
+  scoreSchool(
+    'mahayana_weishi',
+    48 + (shangGuan >= 1.5 && yinTotal >= 1.5 ? 18 : 0) + pianYin * 6 + zhengGuan * 5 + (bazi.wxPct['Metal'] + bazi.wxPct['Water'] >= 42 ? 14 : 0),
+    48 + (deepHabit.remedyKey === 'simplify' || deepHabit.remedyKey === 'harmonize' ? 18 : 10) + (analysis >= 76 ? 12 : 0),
+    50 + (hasStar('Academic Star (Wenchang)') ? 18 : 0) + (hasStar('Taiji Nobleman') ? 10 : 0),
+    'Because you value logical clarity, Yogācāra\'s detailed psychological framework of perception and habit-seeds speaks directly to your mind.'
+  );
+  scoreSchool(
+    'mahayana_tiantai_huayan',
+    52 + (bazi.strengthTier === 'Balanced' ? 16 : 0) + (zhengGuan >= 1.6 && zhengYin >= 1.6 ? 16 : 0) + (bazi.natalTriads.length > 0 ? 14 : 0) + ([2,4,8].includes(bazi.dmGanIdx) ? 10 : 0),
+    50 + (deepHabit.remedyKey === 'detachment' || deepHabit.remedyKey === 'let_go' ? 18 : 12) + (isStrong ? 10 : 0),
+    52 + (hasStar('Heavenly Nobleman') ? 10 : 0) + (hasStar('Academic Star (Wenchang)') ? 8 : 0) + (bazi.siKuCount >= 2 ? 10 : 0),
+    'Your broad, big-picture perspective aligns well with Tiantai\'s balanced meditation method and Huayan\'s expansive view of interconnection.'
+  );
+
+  scoreSchool(
+    'vajrayana_gelug',
+    50 + zhengGuan * 7 + zhengYin * 7 + (bazi.wxPct['Earth'] >= 20 ? 8 : 0) + (bazi.wxPct['Metal'] >= 20 ? 8 : 0) + (analysis >= 72 ? 10 : 0),
+    50 + (deepHabit.remedyKey === 'grounding' || deepHabit.remedyKey === 'detachment' ? 20 : 12) + (isColdWet ? 10 : 0),
+    52 + (hasStar('Academic Star (Wenchang)') ? 14 : 0) + (hasStar('Heavenly Nobleman') ? 10 : 0) + (hasStar('Heavenly Virtue') ? 10 : 0),
+    'Its clearly mapped stages give you intellectual confidence and a dependable sense of structure from day one.'
+  );
+  scoreSchool(
+    'vajrayana_nyingma_kagyu',
+    48 + qiSha * 9 + shangGuan * 6 + pianYin * 5 + (isWaterFire ? 14 : 0) + (transformation >= 70 ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'cool_patience' || deepHabit.remedyKey === 'harmonize' ? 24 : 10) + (isHotDry ? 12 : 0),
+    50 + (hasStar('Blade Star (Yangren)') ? 16 : 0) + (hasStar('Traveling Horse') ? 10 : 0) + (hasStar('Tongzi (Innocent Heart)') ? 10 : 0) + (hasStar('Taiji Nobleman') ? 10 : 0) + (bazi.hasTianMen ? 10 : 0),
+    'With strong emotional vitality, suppressing feelings backfires; Nyingma and Kagyu excel at channeling intensity through breath, sound, and open awareness.'
+  );
+  scoreSchool(
+    'vajrayana_sakya',
+    50 + (qiSha >= 1.6 && (yinTotal >= 1.6 || shiShen >= 1.6) ? 18 : 0) + biJie * 4 + caiTotal * 4 + (bazi.clashCount >= 2 ? 12 : 0),
+    50 + (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'cool_patience' ? 22 : 12) + (bazi.curDayun && bazi.curDayun.isPressured ? 16 : 0),
+    52 + (hasStar('Traveling Horse') ? 10 : 0) + (hasStar('Canopy Star (Huagai)') ? 8 : 0) + (bazi.siKuCount >= 2 ? 10 : 0),
+    'Ideal for navigating workplace stress and interpersonal friction—its Lojong reframing slogans turn tough moments directly into resilience.'
+  );
+
+  const buildTraditionEntry = (tKey) => {
+    const candidates = SCHOOLS_DB
+      .filter(s => s.traditionKey === tKey)
+      .map(s => ({ ...s, _score: scoreMap[s.id], reason: reasonMap[s.id] }))
+      .sort((a, b) => b._score - a._score);
+    const sortWeight = candidates[0]._score * 0.72 + (candidates[1] ? candidates[1]._score : candidates[0]._score) * 0.28;
+    return {
+      ...TRADITION_META[tKey],
+      _sortWeight: sortWeight,
+      primarySchool: candidates[0],
+      altSchool: candidates[1] || null
+    };
+  };
+
+  // Silently place the most resonant tradition first without displaying rankings or percentages
+  const orderedTraditions = ['theravada', 'mahayana', 'vajrayana']
+    .map(buildTraditionEntry)
+    .sort((a, b) => b._sortWeight - a._sortWeight);
+
+  const topTradition = orderedTraditions[0];
+  const primarySchool = topTradition.primarySchool;
+
+  // 6. Best Starting Approach Right Now (Plain, jargon-free English)
+  let startWay = null;
+  if (isMeritFirst) {
+    startWay = {
+      title: 'Start with Everyday Kindness & Generosity',
+      badge: 'Grounded Action · Zero Pressure',
+      why: 'With your focus naturally centered on career, family, and worldly momentum right now, forcing long silent meditation sessions may feel dry or frustrating.',
+      how: 'Treat ordinary goodness as your primary practice: speak patiently, show up for family, help colleagues quietly, and build goodwill. When your inner ground feels ready, reading and meditation will unfold effortlessly.'
+    };
+  } else if ((topTradition.key === 'vajrayana' || primarySchool.id === 'mahayana_zhenyan') && transformation >= 72) {
+    startWay = {
+      title: 'Active Stillness—Channel Energy Instead of Suppressing It',
+      badge: 'Movement & Sound · Transforming Intensity',
+      why: 'Your energy runs vivid and quick. Ordering yourself to sit motionless and "think of nothing" can actually trigger more restlessness.',
+      how: 'Engage body, breath, and voice together: try mindful walking, slow diaphragmatic breathing, gentle vocal chanting, or mindful stretching to release excess charge before settling into quiet stillness.'
+    };
+  } else if (isWeak || topTradition.key === 'theravada' || (bazi.curDayun && bazi.curDayun.isPressured)) {
+    startWay = {
+      title: 'Stabilize Yourself First—Reduce Mental Drain',
+      badge: 'Self-Grounding · Calm Foundation',
+      why: 'You can easily get drained by external demands and other people\'s moods. Just like securing your own oxygen mask first, restoring your inner steadiness comes before anything else.',
+      how: 'Start with 5–10 minutes of quiet breath awareness each day, protect your sleep, and trim emotionally draining screen time. Once your own cup is steady, caring for others feels light and natural.'
+    };
+  } else {
+    startWay = {
+      title: 'Train Your Mind Right Inside Work & Relationships',
+      badge: 'Everyday Life as Practice',
+      why: 'You have solid personal vitality and a warm, responsible heart—meaning real-world engagement sharpens your clarity far faster than withdrawing from society.',
+      how: 'Turn daily responsibilities into live practice: listen fully to family, stay fair under workplace pressure, catch impulsive reactions mid-flight, and take a few quiet minutes each evening to reflect.'
+    };
+  }
+
+  // 7. Curated Books per Tradition
+  const pickBook = (id, role, fitReason) => ({ ...SCRIPTURES_DB[id], role, fitReason });
+
+  const buildBooksForTradition = (tradEntry) => {
+    const tKey = tradEntry.key;
+    const sc = tradEntry.primarySchool;
+
+    if (tKey === 'theravada') {
+      const mainId = isMeritFirst ? 'dhammapada' : sc.primaryClassic;
+      let remId = 'metta';
+      let remReason = 'The Mettā Sutta gently softens internal tension and sharpens goodwill when old reactive habits surface.';
+      if (deepHabit.remedyKey === 'simplify' || deepHabit.remedyKey === 'grounding') {
+        remId = mainId === 'satipatthana' ? 'ajahn_chah' : 'satipatthana';
+        remReason = remId === 'satipatthana'
+          ? 'Directly addresses mental overload by anchoring your attention back in simple breath and body sensations.'
+          : 'Ajahn Chah\'s warm, witty metaphors help dissolve anxiety without adding more rules to remember.';
+      } else if (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'detachment') {
+        remId = mainId === 'ajahn_chah' ? 'dhammapada' : 'ajahn_chah';
+        remReason = 'Uses vivid everyday stories to make letting go feel intuitive rather than abstract.';
+      } else if (mainId === 'metta') {
+        remId = 'dhammapada';
+      }
+      return {
+        tradition: tradEntry,
+        books: [
+          pickBook(mainId, 'Primary Read', isMeritFirst ? 'Crisp, memorable sayings with zero technical barrier—just a few lines a day uplift your outlook.' : `Directly supports the "${sc.name.split(' (')[0]}" approach with practical, usable guidance.`),
+          pickBook(remId, 'Daily Balance', remReason)
+        ]
+      };
+    }
+
+    if (tKey === 'mahayana') {
+      let mainId = isMeritFirst ? 'dizang_liaofan' : sc.primaryClassic;
+      let remId = 'diamond_heart';
+      let remReason = 'The Heart Sutra calms scattered energy in minutes, while the Diamond Sutra cuts cleanly through over-attachment.';
+
+      if (isMeritFirst) {
+        remId = 'diamond_heart';
+        remReason = 'Pair Liao-Fan\'s practical generosity with occasionally reading the brief Heart Sutra to plant seeds of clarity.';
+      } else if (sc.id === 'mahayana_zhenyan') {
+        remId = deepHabit.remedyKey === 'cool_patience' ? 'yuanjue_sutra' : 'diamond_heart';
+        remReason = remId === 'yuanjue_sutra'
+          ? 'The Sutra of Complete Enlightenment offers cool, structured Q&A that balances high transformative drive.'
+          : 'Grounds strong vitality in the spacious, non-clinging clarity of the Diamond and Heart Sutras.';
+      } else if (sc.id === 'mahayana_chan') {
+        remId = (intuition >= 80 && deepHabit.remedyKey === 'let_go') ? 'zuishang_xuemai' : (deepHabit.remedyKey === 'cool_patience' ? 'yuanjue_sutra' : 'zhengdao_ge');
+        remReason = remId === 'zuishang_xuemai'
+          ? 'Brief, razor-sharp early Chan treatises that match your direct intuition and cut through superstition.'
+          : (remId === 'yuanjue_sutra'
+            ? 'Adds calm, methodical meditation guidance to keep sharp intuition well-grounded.'
+            : 'Yongjia\'s vibrant Song of Enlightenment shakes loose overthinking and hesitation.');
+      } else if (sc.id === 'mahayana_tiantai_huayan') {
+        remId = 'puxian_xingyuan';
+        remReason = 'Turns expansive vision into daily warmth through appreciation and rejoicing in others\' good.';
+      } else if (deepHabit.remedyKey === 'cool_patience') {
+        remId = mainId === 'surangama' ? 'yuanjue_sutra' : 'surangama';
+        remReason = 'Helps gather restless energy and cool sudden flares of impatience through clear inquiry.';
+      } else if (deepHabit.remedyKey === 'grounding') {
+        remId = mainId === 'dizang_liaofan' ? 'mituo_yaojie' : 'dizang_liaofan';
+        remReason = 'Builds grounded confidence and emotional steadiness during sensitive or demanding seasons.';
+      } else if (deepHabit.remedyKey === 'detachment') {
+        remId = mainId === 'vimalakirti' ? 'diamond_heart' : 'vimalakirti';
+        remReason = 'Shows how to stay clear and unentangled right in the middle of a busy career and social life.';
+      }
+
+      return {
+        tradition: tradEntry,
+        books: [
+          pickBook(mainId, 'Primary Read', isMeritFirst ? 'Starts from the inspiring truth that daily kindness and self-reflection actively reshape your life.' : `Pairs naturally with the "${sc.name.split(' (')[0]}" path for clear, engaging reading.`),
+          pickBook(remId, 'Daily Balance', remReason)
+        ]
+      };
+    }
+
+    // vajrayana
+    let mainId = isMeritFirst ? 'thirtyseven' : sc.primaryClassic;
+    let remId = 'shantideva';
+    let remReason = 'Chapter 6 (Patience) of The Way of the Bodhisattva is unmatched for cooling frustration and burnout.';
+    if (isMeritFirst) {
+      remId = 'kunzang';
+      remReason = 'Full of vivid, human stories that make reflection enjoyable rather than academic.';
+    } else if (sc.id === 'vajrayana_nyingma_kagyu') {
+      remId = deepHabit.remedyKey === 'cool_patience' ? 'shantideva' : 'kunzang';
+      remReason = remId === 'shantideva'
+        ? 'Balances vivid emotional drive with gentle, penetrating reflections on patience.'
+        : 'Provides warm, practical foundations that make open-awareness practice steady and safe.';
+    } else if (deepHabit.remedyKey === 'let_go' || deepHabit.remedyKey === 'harmonize') {
+      remId = mainId === 'lojong' ? 'thirtyseven' : 'lojong';
+      remReason = 'Concise mind-training slogans that quickly untangle stubbornness and interpersonal friction.';
+    } else if (deepHabit.remedyKey === 'grounding' || deepHabit.remedyKey === 'simplify') {
+      remId = mainId === 'lamrim' ? 'thirtyseven' : 'lamrim';
+      remReason = 'Offers calm, step-by-step clarity when your thoughts feel scattered or pressured.';
+    } else if (mainId === 'shantideva') {
+      remId = 'wuran_zhiguan';
+      remReason = 'Complements analytical patience with resting directly in clear, uncluttered presence.';
+    }
+    return {
+      tradition: tradEntry,
+      books: [
+        pickBook(mainId, 'Primary Read', isMeritFirst ? 'Just 37 brief, heartfelt verses—effortless to read and immediately practical.' : `Aligns directly with the "${sc.name.split(' (')[0]}" style of reflection and practice.`),
+        pickBook(remId, 'Daily Balance', remReason)
+      ]
+    };
+  };
+
+  const scripturesByTradition = orderedTraditions.map(buildBooksForTradition);
+
+  // 8. Everyday Practices (including Huineng's "Reading as a Mirror for the Mind")
+  const sampleBookTitle = scripturesByTradition[0].books[0].title.split(' (')[0];
+  const dailyPractices = [
+    {
+      icon: '🌬️',
+      title: 'A Short Quiet Anchor',
+      desc: primarySchool.dailyFocus
+    },
+    {
+      icon: '📖',
+      title: 'Reading as a Mirror for the Mind',
+      desc: `Reading sutras or listening to talks is not a checklist task or an exam to memorize. Its real purpose is to hold up a mirror so you can see your own mind clearly. As the Sixth Patriarch Huineng famously said, "Without knowing your own mind, studying the Dharma brings no benefit." Nobody grasps this overnight—so keep it relaxed. In a quiet moment, pick up one accessible book from above (such as ${sampleBookTitle}) and read just a few lines. Whenever a sentence makes you pause and think, "That sounds just like my own habit," linger with it. When even one line reflects your mind back to you, you are already practicing deeply.`
+    },
+    {
+      icon: '🌿',
+      title: 'Working With Your Core Habit',
+      desc: deepHabit.antidote
+    },
+    {
+      icon: '🤝',
+      title: isMeritFirst ? 'One Small Kindness Daily' : 'Warm Speech & Quiet Goodwill',
+      desc: isMeritFirst
+        ? 'Offer one unhurried kindness each day: a patient tone with family, genuine gratitude to someone serving you, or quietly helping a coworker. Deep peace grows naturally out of everyday decency.'
+        : 'Speak gently, appreciate what others do well, and genuinely feel glad when someone around you succeeds. Before sleep, take ten quiet seconds to wish your loved ones peace and ease.'
+    }
+  ];
+
+  return {
+    radar,
+    overallScore,
+    overallEval,
+    topAgeWindows,
+    rootTier,
+    isMeritFirst,
+    deepHabit,
+    orderedTraditions,
+    startWay,
+    scripturesByTradition,
+    dailyPractices
+  };
+}
+
+/* ============================================================================
+ * 7. Main Execution & Accessible English View Rendering
+ * ============================================================================ */
+
+function runCalculation() {
+  if (typeof Solar === 'undefined' || typeof Lunar === 'undefined') {
+    showFormError('The astronomical calendar library is still loading. Please wait a moment or refresh the page.');
+    return;
+  }
+
+  const yVal = document.getElementById('inputYear').value;
+  const mVal = document.getElementById('inputMonth').value;
+  const dVal = document.getElementById('inputDay').value;
+  const hVal = document.getElementById('inputHour').value;
+  const miVal = document.getElementById('inputMinute').value;
+
+  if (!yVal) { showFormError('Please select your birth year.'); document.getElementById('inputYear').focus(); return; }
+  if (!mVal) { showFormError('Please select your birth month.'); document.getElementById('inputMonth').focus(); return; }
+  if (!dVal) { showFormError('Please select your birth day.'); document.getElementById('inputDay').focus(); return; }
+  if (hVal === '') { showFormError('Please select your birth hour (00–23).'); document.getElementById('inputHour').focus(); return; }
+  if (miVal === '') { showFormError('Please select your birth minute (00–59).'); document.getElementById('inputMinute').focus(); return; }
+
+  let lng, lat = null, tzOffset = 0, cityName = '';
+  if (APP_STATE.locationMode === 'capital') {
+    let capVal = document.getElementById('inputCity').value;
+    if (!capVal) {
+      const typed = document.getElementById('inputCitySearch').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const exactHit = typed ? ALL_CAPITALS.find(c =>
+        c.capital.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === typed ||
+        c.country.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === typed ||
+        c.display.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === typed
+      ) : null;
+      if (exactHit) {
+        selectCapital(exactHit.id);
+        capVal = exactHit.id;
+      } else {
+        showFormError('Please pick a world capital from the dropdown, or switch to "Custom Coordinates" for other cities.');
+        document.getElementById('inputCitySearch').focus();
+        return;
+      }
+    }
+    const c = CAPITAL_MAP[capVal];
+    lng = c.lng;
+    lat = c.lat;
+    tzOffset = c.tz;
+    cityName = `${c.display} · ${fmtUtcLabel(tzOffset)}`;
+  } else {
+    lng = parseFloat(document.getElementById('inputLongitude').value.trim());
+    if (isNaN(lng) || lng < -180 || lng > 180) {
+      showFormError('Please enter a valid longitude between -180 and +180 (East positive, West negative).');
+      document.getElementById('inputLongitude').focus();
+      return;
+    }
+    const latStr = document.getElementById('inputLatitude').value.trim();
+    if (latStr !== '') {
+      lat = parseFloat(latStr);
+      if (isNaN(lat) || lat < -90 || lat > 90) {
+        showFormError('Please enter a valid latitude between -90 and +90 (North positive, South negative).');
+        document.getElementById('inputLatitude').focus();
+        return;
+      }
+    }
+    tzOffset = parseFloat(document.getElementById('inputTzOffset').value);
+    if (isNaN(tzOffset)) tzOffset = Math.max(-12, Math.min(14, Math.round(lng / 15)));
+    const lngTxt = lng >= 0 ? `${lng.toFixed(2)}°E` : `${Math.abs(lng).toFixed(2)}°W`;
+    const latTxt = lat !== null ? `, ${lat >= 0 ? `${lat.toFixed(2)}°N` : `${Math.abs(lat).toFixed(2)}°S`}` : '';
+    cityName = `Custom (${lngTxt}${latTxt}) · ${fmtUtcLabel(tzOffset)}`;
+  }
+
+  if (!APP_STATE.gender) {
+    showFormError('Please select Male or Female to calculate your 10-year cycle timing.');
+    return;
+  }
+  showFormError('');
+
+  try {
+    const y = parseInt(yVal, 10), m = parseInt(mVal, 10), d = parseInt(dVal, 10);
+    const h = parseInt(hVal, 10), mi = parseInt(miVal, 10);
+
+    let rawSolarParts = { y, m, d, h, mi, s: 0 };
+    if (APP_STATE.calendarType === 'lunar') {
+      const isLeap = document.getElementById('inputIsLeap').checked;
+      const leapM = LunarYear.fromYear(y).getLeapMonth();
+      if (isLeap && leapM !== m) {
+        showToast(`${y} has no leap Month ${m}; calculated as standard Month ${m}.`);
+        document.getElementById('inputIsLeap').checked = false;
+      }
+      const lm = (isLeap && leapM === m) ? -m : m;
+      const sol = Lunar.fromYmd(y, lm, d).getSolar();
+      rawSolarParts = { y: sol.getYear(), m: sol.getMonth(), d: sol.getDay(), h, mi, s: 0 };
+    }
+
+    const applyDst = Boolean(document.getElementById('inputDst').checked);
+    let stdMs = makeStdUtcMs(rawSolarParts.y, rawSolarParts.m, rawSolarParts.d, rawSolarParts.h, rawSolarParts.mi, 0);
+    if (applyDst) stdMs -= 3600 * 1000;
+    const stdParts = msToParts(stdMs);
+
+    const tstInfo = calcTrueSolarTime(stdParts, lng, tzOffset);
+    const lunObj = Solar.fromYmdHms(tstInfo.tstParts.y, tstInfo.tstParts.m, tstInfo.tstParts.d, tstInfo.tstParts.h, tstInfo.tstParts.mi, 0).getLunar();
+    const lMonth = Math.abs(lunObj.getMonth());
+    const lLeapTxt = lunObj.getMonth() < 0 ? 'Leap ' : '';
+    const lunarStr = `Lunar ${lunObj.getYear()} · ${lLeapTxt}Month ${lMonth}, Day ${lunObj.getDay()}`;
+
+    const bazi = computeBaZiBase(stdParts, tstInfo.tstParts, APP_STATE.gender, tstInfo.utc8Ms, tzOffset);
+    const guide = computeBuddhistGuide(bazi);
+
+    APP_STATE.lastResult = { stdParts, applyDst, tstInfo, lng, lat, tzOffset, cityName, lunarStr, bazi, guide };
+
+    document.getElementById('exportContainer').classList.remove('hidden');
+    document.getElementById('topActionBar').classList.remove('hidden');
+    document.getElementById('emptyGuideHint').classList.add('hidden');
+
+    renderCompactBaZi(APP_STATE.lastResult);
+    renderBuddhistGuide(APP_STATE.lastResult);
+
+    showToast('Your personalized mind-cultivation guide is ready');
+    setTimeout(() => {
+      document.getElementById('topActionBar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  } catch (err) {
+    console.error(err);
+    showFormError('That date is not valid (e.g., Feb 29 in a non-leap year or Day 30 in a 29-day lunar month). Please double-check and try again.');
+  }
+}
+
+/* -------------------- Section 1: Four Pillars Snapshot & Indicators -------------------- */
+function renderCompactBaZi(res) {
+  const { applyDst, tstInfo, cityName, lunarStr, bazi } = res;
+  const gLabel = APP_STATE.gender === 'male' ? 'Male' : 'Female';
+  const dyText = bazi.curDayun
+    ? `${bazi.curDayun.notStarted ? 'Upcoming' : 'Current'} Cycle: ${bazi.curDayun.pillarEn} (${bazi.curDayun.startYear}–${bazi.curDayun.endYear})`
+    : '';
+  document.getElementById('metaBadge').textContent = `${gLabel} · Self: ${bazi.dayMasterEn} · ${dyText}`;
+
+  const warnBox = document.getElementById('jieQiWarningBox');
+  if (bazi.jieQiWarning) {
+    warnBox.classList.remove('hidden');
+    warnBox.textContent = '⏱ Solar Term Boundary Notice: ' + bazi.jieQiWarning;
+  } else {
+    warnBox.classList.add('hidden');
+  }
+
+  document.getElementById('compactPillarsGrid').innerHTML = bazi.pillars.map(p => {
+    const cls = p.isDay
+      ? 'border-2 border-zen-600 dark:border-sandal-400 bg-zen-50/70 dark:bg-zen-900/30'
+      : 'border border-warmborder dark:border-warmborder-dark bg-ivory/65 dark:bg-stone-800/45';
+    const tagsHtml = p.tags.length
+      ? p.tags.slice(0, 2).map(t => `<span class="px-2 py-0.5 rounded bg-sandal-100/90 dark:bg-sandal-700/40 text-sandal-700 dark:text-sandal-200 text-[11px] leading-tight font-medium">${t.split(' (')[0]}</span>`).join('')
+      : `<span class="text-xs text-stone-400">—</span>`;
+
+    return `
+      <div class="rounded-2xl p-3 text-center ${cls}">
+        <div class="text-xs font-semibold text-stone-500 dark:text-stone-400">${p.label}</div>
+        <div class="text-[11px] text-sandal-700 dark:text-sandal-300 font-medium">${p.tenGodEn}</div>
+        <div class="font-serif text-3xl font-bold leading-tight mt-1">
+          <span class="${WX_COLOR_CLASS[p.ganWx]}">${p.gan}</span><span class="${WX_COLOR_CLASS[p.zhiWx]}">${p.zhi}</span>
+        </div>
+        <div class="text-xs text-stone-600 dark:text-stone-300 mt-0.5">
+          ${p.ganEn.split(' (')[0]} · ${p.zhiEn.split(' (')[0]}
+        </div>
+        <div class="mt-2 flex flex-wrap justify-center gap-1">${tagsHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  const wxStrip = WX_ORDER.map(w => `
+    <span class="inline-flex items-center gap-1 text-sm">
+      <strong class="${WX_COLOR_CLASS[w]}">${w}</strong>
+      <span class="text-stone-700 dark:text-stone-200">${bazi.wxPct[w]}%</span>
+    </span>
+  `).join('<span class="text-stone-300 dark:text-stone-600">·</span>');
+
+  const signalItems = [];
+  bazi.dharmaStarsMap.forEach((locSet, name) => {
+    const info = STAR_DHARMA_EXPLAIN[name];
+    if (info) {
+      signalItems.push({ name, locs: Array.from(locSet).join(', '), short: info.short, desc: info.desc });
+    }
+  });
+  if (bazi.hasTianMen) {
+    const info = STAR_DHARMA_EXPLAIN['Heaven\'s Gate (Xu & Hai)'];
+    signalItems.push({ name: 'Heaven\'s Gate (Xu & Hai)', locs: 'Dog & Pig Present', short: info.short, desc: info.desc });
+  }
+  if (bazi.siKuCount >= 2) {
+    const info = STAR_DHARMA_EXPLAIN['Four Storehouses (Earth Vaults)'];
+    signalItems.push({ name: 'Four Storehouses (Earth Vaults)', locs: bazi.siKuPillars.join(', '), short: info.short, desc: info.desc });
+  }
+
+  const pillsHtml = signalItems.length
+    ? signalItems.map(s => `<span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-card-dark border border-sandal-200 dark:border-sandal-700/60 text-stone-800 dark:text-stone-100">${s.name}</span>`).join(' ')
+    : '<span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-medium bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200">Grounded & Steady Baseline</span>';
+
+  const detailListHtml = signalItems.length
+    ? signalItems.map(s => `
+        <div class="p-3.5 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-warmborder/80 dark:border-warmborder-dark text-sm leading-6">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+            <strong class="text-zen-800 dark:text-sandal-200 text-base">${s.name}</strong>
+            <span class="text-xs text-stone-400 dark:text-stone-500">${s.locs}</span>
+          </div>
+          <div class="text-xs sm:text-sm text-sandal-700 dark:text-sandal-300 font-semibold mb-1">${s.short}</div>
+          <p class="text-stone-700 dark:text-stone-200">${s.desc}</p>
+        </div>
+      `).join('')
+    : `
+        <div class="p-3.5 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-warmborder/80 dark:border-warmborder-dark text-sm text-stone-700 dark:text-stone-200 leading-6">
+          <strong class="text-zen-800 dark:text-sandal-200">Grounded & Steady Baseline:</strong> Your chart has no extreme or eccentric indicators—pointing to a practical, steady temperament that thrives on clear ethics, kindness, and straightforward meditation.
+        </div>
+      `;
+
+  document.getElementById('compactBaziSummary').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300">
+      <span>True Solar Time: <strong class="text-stone-900 dark:text-stone-50">${fmtPartsEn(tstInfo.tstParts)}</strong> (${cityName}${applyDst ? ', DST −1h applied' : ''})</span>
+      <span>${lunarStr}</span>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Five Elements:</span>
+        ${wxStrip}
+      </div>
+      <span class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">Conception Pillar: <strong class="text-stone-800 dark:text-stone-100">${bazi.taiYuanStr}</strong></span>
+    </div>
+    <div class="pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-sm font-semibold text-stone-700 dark:text-stone-200">Contemplative Indicators in Your Chart:</span>
+        ${pillsHtml}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-0.5">
+        ${detailListHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* -------------------- 5-Axis SVG Radar Chart (Wide 430x330 viewBox, Zero Clipping) -------------------- */
+function renderRadarChart(radar) {
+  const isDark = document.documentElement.classList.contains('dark');
+  const cx = 215, cy = 166, maxR = 82;
+  const n = radar.length;
+
+  const ptAt = (i, r) => {
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    return { x: cx + r * Math.cos(ang), y: cy + r * Math.sin(ang) };
+  };
+
+  const gridStroke = isDark ? 'rgba(255,255,255,0.14)' : 'rgba(120,113,108,0.22)';
+  const fillCol = isDark ? 'rgba(194, 155, 95, 0.30)' : 'rgba(66, 96, 77, 0.22)';
+  const strokeCol = isDark ? '#C29B5F' : '#42604D';
+  const labelFill = isDark ? '#e7e5e4' : '#292524';
+  const valFill = isDark ? '#E2CCA9' : '#334C3D';
+
+  const rings = [0.33, 0.66, 1.0].map(f => {
+    const pts = radar.map((_, i) => {
+      const p = ptAt(i, maxR * f);
+      return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+    }).join(' ');
+    return `<polygon points="${pts}" fill="none" stroke="${gridStroke}" stroke-width="1.2" />`;
+  }).join('');
+
+  const axes = radar.map((_, i) => {
+    const p = ptAt(i, maxR);
+    return `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="${gridStroke}" stroke-width="1.2" />`;
+  }).join('');
+
+  const dataPts = radar.map((item, i) => ptAt(i, (item.score / 100) * maxR));
+  const polyStr = dataPts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+  // Split 2-word English labels cleanly across two lines so horizontal width stays compact and readable
+  const dotsAndLabels = radar.map((item, i) => {
+    const dp = dataPts[i];
+    const lp = ptAt(i, maxR + 24);
+    const anchor = Math.abs(lp.x - cx) < 12 ? 'middle' : (lp.x > cx ? 'start' : 'end');
+    const lx = anchor === 'start' ? lp.x + 4 : (anchor === 'end' ? lp.x - 4 : lp.x);
+    const words = item.label.split(' ');
+    const line1 = words[0];
+    const line2 = words.slice(1).join(' ');
+
+    if (i === 0) {
+      return `
+        <circle cx="${dp.x.toFixed(1)}" cy="${dp.y.toFixed(1)}" r="4.8" fill="${strokeCol}" stroke="${isDark ? '#1E1C24' : '#FFFFFF'}" stroke-width="2" />
+        <text x="${lx.toFixed(1)}" y="${(lp.y - 20).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="${labelFill}">${item.label}</text>
+        <text x="${lx.toFixed(1)}" y="${(lp.y - 4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${valFill}">${item.score}/100</text>
+      `;
+    }
+
+    const yBase = (i === 2 || i === 3) ? lp.y + 4 : lp.y - 8;
+    return `
+      <circle cx="${dp.x.toFixed(1)}" cy="${dp.y.toFixed(1)}" r="4.8" fill="${strokeCol}" stroke="${isDark ? '#1E1C24' : '#FFFFFF'}" stroke-width="2" />
+      <text x="${lx.toFixed(1)}" y="${yBase.toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="${labelFill}">${line1}</text>
+      <text x="${lx.toFixed(1)}" y="${(yBase + 15).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="${labelFill}">${line2}</text>
+      <text x="${lx.toFixed(1)}" y="${(yBase + 31).toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="${valFill}">${item.score}/100</text>
+    `;
+  }).join('');
+
+  document.getElementById('radarChartWrap').innerHTML = `
+    <svg viewBox="0 0 430 330" class="w-full h-auto block select-none overflow-visible">
+      ${rings}
+      ${axes}
+      <polygon points="${polyStr}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round" />
+      ${dotsAndLabels}
+    </svg>
+  `;
+}
+
+/* -------------------- Sections 2–6 Rendering -------------------- */
+function renderBuddhistGuide(res) {
+  const { guide } = res;
+
+  const badge = document.getElementById('rootTierBadge');
+  badge.className = 'text-xs sm:text-sm font-semibold px-3.5 py-1 rounded-full ' + guide.rootTier.badgeCls;
+  badge.textContent = guide.rootTier.label;
+
+  const ageWindowsHtml = guide.topAgeWindows.map(w => `
+    <div class="p-3.5 rounded-xl bg-white/95 dark:bg-card-dark/90 border ${w.isCurrent ? 'border-zen-600 dark:border-sandal-400 shadow-sm' : 'border-warmborder dark:border-warmborder-dark'}">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <span class="font-serif font-bold text-base sm:text-lg text-zen-800 dark:text-sandal-200">
+          Ages ~${w.sAge}–${w.eAge}
+        </span>
+        <span class="text-xs px-2 py-0.5 rounded-full ${w.isCurrent ? 'bg-zen-600 text-white font-semibold' : 'bg-ivory dark:bg-stone-800 text-stone-500 dark:text-stone-400'}">
+          ${w.isCurrent ? 'Active Right Now' : `${w.startYear}–${w.endYear}`}
+        </span>
+      </div>
+      <p class="text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${w.reasonText}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('overallAffinityBanner').innerHTML = `
+    <div class="p-4 sm:p-5 bg-zen-700 dark:bg-zen-900/90 text-white flex flex-col sm:flex-row sm:items-center gap-4">
+      <div class="flex items-center gap-4 shrink-0">
+        <div class="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex flex-col items-center justify-center">
+          <span class="font-serif text-3xl font-bold leading-none text-sandal-100">${guide.overallScore}</span>
+          <span class="text-[11px] opacity-90 mt-1">Readiness</span>
+        </div>
+        <div>
+          <div class="text-xs text-zen-100/85">Blends baseline conditioning &amp; current life cycle</div>
+          <div class="font-serif text-lg sm:text-xl font-bold text-white mt-0.5">${guide.overallEval.level}</div>
+        </div>
+      </div>
+      <p class="text-sm sm:text-base text-zen-50/95 leading-7 sm:border-l sm:border-white/20 sm:pl-4">
+        ${guide.overallEval.note}
+      </p>
+    </div>
+    <div class="p-4 sm:p-5">
+      <div class="text-sm font-bold text-zen-800 dark:text-sandal-200 mb-3 flex items-center gap-1.5">
+        <span>⏳</span> Key Life Windows for Meeting or Deepening Practice
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        ${ageWindowsHtml}
+      </div>
+    </div>
+  `;
+
+  renderRadarChart(guide.radar);
+  const topTwoDims = [...guide.radar].sort((a, b) => b.score - a.score).slice(0, 2);
+
+  document.getElementById('radarTopPills').innerHTML = `
+    <div class="text-xs font-semibold text-stone-500 dark:text-stone-400 text-center mb-2">Your Two Strongest Contemplative Doorways</div>
+    <div class="grid grid-cols-2 gap-2">
+      ${topTwoDims.map(d => `
+        <div class="px-2.5 py-2 rounded-xl bg-zen-600/10 dark:bg-sandal-500/20 border border-zen-600/25 dark:border-sandal-400/35 text-center">
+          <div class="font-serif font-bold text-sm text-zen-800 dark:text-sandal-200">${d.label}</div>
+          <div class="text-xs font-semibold text-zen-700 dark:text-sandal-300 mt-0.5">${d.score} / 100</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  document.getElementById('dimLegendBox').innerHTML = Object.values(RADAR_DIM_EXPLAIN).map(d =>
+    `<div class="p-2 rounded-lg bg-white/80 dark:bg-card-dark/70"><strong class="text-zen-800 dark:text-sandal-200">${d.name}:</strong> ${d.short} — ${d.desc}</div>`
+  ).join('');
+
+  const topDimDetailsHtml = topTwoDims.map(d => {
+    const meta = RADAR_DIM_EXPLAIN[d.key];
+    return `
+      <div class="p-3 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-warmborder/80 dark:border-warmborder-dark">
+        <div class="text-sm sm:text-base font-bold text-zen-800 dark:text-sandal-200 mb-1">
+          ${meta.name} <span class="font-medium text-sandal-700 dark:text-sandal-300">· ${meta.short}</span>
+        </div>
+        <p class="text-sm text-stone-700 dark:text-stone-200 leading-6">${meta.desc}</p>
+      </div>
+    `;
+  }).join('');
+
+  const dh = guide.deepHabit;
+  document.getElementById('rootInsightWrap').innerHTML = `
+    <div class="p-4 sm:p-5 rounded-2xl bg-zen-50/65 dark:bg-zen-900/25 border border-zen-200/80 dark:border-zen-800/70 border-l-4 border-l-zen-600 dark:border-l-zen-500 space-y-2.5">
+      <div class="font-serif text-base sm:text-lg font-bold text-zen-900 dark:text-zen-100">
+        Your Natural Strengths: ${topTwoDims.map(d => d.label).join(' & ')}
+      </div>
+      <div class="space-y-2.5">${topDimDetailsHtml}</div>
+    </div>
+
+    <div class="p-4 sm:p-5 rounded-2xl bg-sandal-50/85 dark:bg-sandal-700/20 border border-sandal-200 dark:border-sandal-700/60 border-l-4 border-l-sandal-500 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">
+          Deep Habit Pattern (Vāsanā): ${dh.title}
+        </div>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-card-dark text-sandal-700 dark:text-sandal-200 border border-sandal-200 dark:border-sandal-700">Conditioned Reflex</span>
+      </div>
+      <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+        ${dh.habitDesc}${dh.relationNote}
+      </p>
+      <div class="p-3 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-sandal-200/80 dark:border-sandal-700/60 text-sm sm:text-base text-stone-800 dark:text-stone-100 leading-7">
+        <strong class="text-zen-700 dark:text-sandal-300">Everyday Antidote:</strong> ${dh.antidote}
+      </div>
+    </div>
+  `;
+
+  const spot = document.getElementById('meritFirstSpotlight');
+  if (guide.isMeritFirst) {
+    spot.classList.remove('hidden');
+    spot.innerHTML = `
+      <div class="flex items-start gap-2.5">
+        <span class="text-xl leading-none mt-0.5">🌱</span>
+        <div>
+          <strong class="text-amber-900 dark:text-amber-200">Building Everyday Goodwill Is Real Practice:</strong>
+          There is no need to force dense philosophy or long sitting right now. Practicing <strong>kindness, integrity, patient speech, caring for family, and quiet generosity</strong> builds the exact inner steadiness that makes deeper clarity flourish later.
+        </div>
+      </div>
+    `;
+  } else {
+    spot.classList.add('hidden');
+  }
+
+  // Section 3: Three Major Traditions (Parallel, non-hierarchical, silently ordered)
+  document.getElementById('threeTraditionsCardsWrap').innerHTML = guide.orderedTraditions.map(tr => {
+    const sc = tr.primarySchool;
+    const altHtml = tr.altSchool
+      ? `<div class="mt-3 pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark text-sm text-stone-600 dark:text-stone-300">
+           <strong class="text-stone-800 dark:text-stone-100">Also worth exploring in ${tr.name}:</strong> ${tr.altSchool.name} (${tr.altSchool.tagline})
+         </div>`
+      : '';
+
+    return `
+      <div class="p-4 sm:p-5 rounded-2xl border ${tr.borderCls} border-l-4 ${tr.accentBorder} ${tr.cardBg}">
+        <div class="flex flex-wrap items-center gap-2.5 mb-2">
+          <span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-semibold ${tr.badgeCls}">${tr.name}</span>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50">${sc.name}</h3>
+        </div>
+        <div class="text-sm text-sandal-700 dark:text-sandal-300 font-semibold mb-3">${sc.tagline}</div>
+        <div class="space-y-2.5 text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">
+          <p><strong class="text-stone-900 dark:text-stone-50">Overview:</strong> ${sc.intro}</p>
+          <p class="pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark">
+            <strong class="text-stone-900 dark:text-stone-50">Why it fits your temperament:</strong> ${sc.reason}
+          </p>
+        </div>
+        ${altHtml}
+      </div>
+    `;
+  }).join('');
+
+  const sw = guide.startWay;
+  document.getElementById('startWayWrap').innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+      <div class="font-serif text-lg font-bold text-zen-800 dark:text-sandal-200 flex items-center gap-2">
+        <span>☸</span> Best Starting Approach Right Now: ${sw.title}
+      </div>
+      <span class="text-xs px-3 py-0.5 rounded-full bg-white dark:bg-card-dark border border-zen-200 dark:border-zen-700 text-zen-700 dark:text-zen-200 font-medium">${sw.badge}</span>
+    </div>
+    <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7 mb-2"><strong class="text-stone-900 dark:text-stone-50">Why this works smoothly for you:</strong> ${sw.why}</p>
+    <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7"><strong class="text-stone-900 dark:text-stone-50">How to put it into action:</strong> ${sw.how}</p>
+  `;
+
+  // Section 4: Curated Reading & Teachers by Tradition
+  document.getElementById('scripturesByTraditionWrap').innerHTML = guide.scripturesByTradition.map(group => {
+    const tr = group.tradition;
+    const booksHtml = group.books.map(bk => `
+      <div class="p-4 rounded-xl bg-white/95 dark:bg-card-dark/90 border border-warmborder/85 dark:border-warmborder-dark space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-ivory dark:bg-stone-800 text-zen-800 dark:text-sandal-200 border border-warmborder dark:border-warmborder-dark">${bk.role}</span>
+            <h4 class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">${bk.title}</h4>
+          </div>
+          <span class="text-xs text-stone-500 dark:text-stone-400">${bk.tag}</span>
+        </div>
+        <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">${bk.core}</p>
+        <div class="text-sm text-stone-700 dark:text-stone-200 leading-7 pt-2 border-t border-warmborder/60 dark:border-warmborder-dark space-y-1">
+          <div><strong class="text-stone-900 dark:text-stone-50">Why it resonates with you:</strong> ${bk.fitReason}</div>
+          <div><strong class="text-zen-700 dark:text-sandal-300">How to read effortlessly:</strong> ${bk.howToRead}</div>
+        </div>
+        <div class="p-3 rounded-xl bg-sandal-50/85 dark:bg-sandal-700/20 border border-sandal-200/80 dark:border-sandal-700/60 text-xs sm:text-sm text-stone-800 dark:text-stone-100 leading-6">
+          <strong class="text-sandal-700 dark:text-sandal-200">🎧 Recommended Teachers &amp; Talks (search on YouTube / Podcasts):</strong> ${bk.masters}
+        </div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="p-4 sm:p-5 rounded-2xl ${tr.cardBg} border ${tr.borderCls} space-y-3.5">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="px-3 py-0.5 rounded-full text-xs sm:text-sm font-semibold ${tr.badgeCls}">${tr.name} Reading List</span>
+          <span class="text-xs sm:text-sm text-stone-600 dark:text-stone-300">Paired with: ${tr.primarySchool.name}</span>
+        </div>
+        <div class="grid grid-cols-1 gap-3">${booksHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  // Section 5: Daily Practices
+  document.getElementById('dailyPracticeWrap').innerHTML = guide.dailyPractices.map(dp => `
+    <div class="p-4 sm:p-5 rounded-2xl bg-ivory/75 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark">
+      <div class="flex items-center gap-2 font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-50 mb-2">
+        <span>${dp.icon}</span>
+        <span>${dp.title}</span>
+      </div>
+      <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7">${dp.desc}</p>
+    </div>
+  `).join('');
+
+  // Section 6: Dynamic Closing Note
+  const specialBox = document.getElementById('closingSpecialNote');
+  if (guide.isMeritFirst) {
+    specialBox.className = 'p-4 sm:p-5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-300/80 dark:border-amber-700/70 text-sm sm:text-base text-stone-800 dark:text-stone-100 leading-7 space-y-2';
+    specialBox.innerHTML = `
+      <div class="font-serif font-bold text-base sm:text-lg text-amber-900 dark:text-amber-200">For an Active, Outward-Focused Season of Life</div>
+      <p>Right now your energy is naturally pouring into work, family, and practical goals—so sitting still with dense texts may not feel appealing yet. That does not mean you lack wisdom; it simply means your ideal starting point today is <strong>cultivating kindness and goodwill before formal study</strong>.</p>
+      <p>Turn ordinary life into your practice: <strong>act honestly, speak gently, care for loved ones, lend a hand when you can, and build warm relationships.</strong> As your heart grows steadier and more spacious, the desire to explore deeper stillness will arrive in its own good time.</p>
+    `;
+  } else {
+    specialBox.className = 'p-4 sm:p-5 rounded-2xl bg-white/85 dark:bg-card-dark/80 border border-warmborder dark:border-warmborder-dark text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-7';
+    specialBox.innerHTML = `
+      <strong class="text-zen-800 dark:text-sandal-200">Everyday Goodwill Matters Most:</strong>
+      Whether or not you meditate every day, a peaceful mind always rests on an ethical, generous life. Small acts of honesty, patience, and kindness quietly steady your daily world and nourish every contemplative step you take.
+    `;
+  }
+}
+
+/* ============================================================================
+ * 8. Export Image, Copy Text Summary (No Rankings) & Reset
+ * ============================================================================ */
+
+async function exportLongImage() {
+  const btn = document.getElementById('saveImgBtn');
+  const container = document.getElementById('exportContainer');
+  if (!container || container.classList.contains('hidden')) {
+    showToast('Please generate your guide first before saving an image');
+    return;
+  }
+  if (typeof html2canvas === 'undefined') {
+    showToast('Image export library is offline—opening Print / Save as PDF instead');
+    window.print();
+    return;
+  }
+
+  const origText = btn ? btn.textContent : 'Save Guide as Image';
+  if (btn) { btn.textContent = 'Generating high-res image...'; btn.disabled = true; }
+  showToast('Generating high-resolution guide image...');
+
+  const noPrintEls = container.querySelectorAll('.no-print');
+  try {
+    noPrintEls.forEach(el => el.style.display = 'none');
+    const isDark = document.documentElement.classList.contains('dark');
+    const canvas = await html2canvas(container, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: isDark ? '#141318' : '#F7F4EE',
+      windowWidth: Math.max(container.scrollWidth, 860)
+    });
+    noPrintEls.forEach(el => el.style.display = '');
+
+    const link = document.createElement('a');
+    link.download = `Four_Pillars_Buddhist_Practice_Guide_${new Date().toISOString().slice(0, 10)}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('High-resolution image saved');
+  } catch (err) {
+    console.error(err);
+    noPrintEls.forEach(el => el.style.display = '');
+    showToast('Export restricted—switching to Print / Save as PDF');
+    window.print();
+  } finally {
+    if (btn) { btn.textContent = origText; btn.disabled = false; }
+  }
+}
+
+function copyBriefReport() {
+  if (!APP_STATE.lastResult) {
+    showToast('Please generate your guide first');
+    return;
+  }
+  const { tstInfo, cityName, lunarStr, bazi, guide } = APP_STATE.lastResult;
+  const fourStr = bazi.pillars.map(p => `${p.gan}${p.zhi}`).join('  ');
+  const ageStr = guide.topAgeWindows.map(w => `Ages ~${w.sAge}–${w.eAge}`).join(', ');
+  const tradLines = guide.orderedTraditions.map(tr => `• ${tr.name}: ${tr.primarySchool.name}`).join('\n');
+  const bookLines = guide.scripturesByTradition.map(g =>
+    `• ${g.tradition.name}: ${g.books.map(b => b.title).join(' | ')}`
+  ).join('\n');
+
+  const brief = [
+    `[Four Pillars & Buddhist Mind-Cultivation Guide · Summary]`,
+    `True Solar Time: ${fmtPartsEn(tstInfo.tstParts)} (${cityName})`,
+    `Lunar Date: ${lunarStr}`,
+    `Four Pillars: ${fourStr} (Day Master: ${bazi.dayMasterEn} | Conception: ${bazi.taiYuanStr})`,
+    `────────────────`,
+    `Readiness Overview: ${guide.overallScore}/100 · ${guide.overallEval.level}`,
+    `Key Life Windows: ${ageStr}`,
+    `Deep Habit Pattern: ${guide.deepHabit.title}`,
+    `Everyday Antidote: ${guide.deepHabit.antidote}`,
+    `────────────────`,
+    `Entry Paths Across the Three Traditions (Non-Hierarchical):`,
+    tradLines,
+    `Best Starting Approach Right Now: ${guide.startWay.title}`,
+    `────────────────`,
+    `Recommended Texts (Pair with Trusted Teachers/Talks):`,
+    bookLines,
+    `────────────────`,
+    `No path is higher or lower—the best method is the one that fits you right now and brings steady peace into everyday life.`
+  ].join('\n');
+
+  const fallbackCopy = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = brief;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? 'Summary copied to clipboard' : 'Copy blocked—try "Save as Image"');
+    } catch (e) {
+      showToast('Auto-copy blocked—try "Save as Image"');
+    }
+  };
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(brief)
+      .then(() => showToast('Summary copied to clipboard'))
+      .catch(() => fallbackCopy());
+  } else {
+    fallbackCopy();
+  }
+}
+
+function resetAll() {
+  document.getElementById('inputYear').value = '';
+  document.getElementById('inputMonth').value = '';
+  populateDayOptions('');
+  document.getElementById('inputHour').value = '';
+  document.getElementById('inputMinute').value = '';
+  document.getElementById('inputIsLeap').checked = false;
+  document.getElementById('inputCity').value = '';
+  document.getElementById('inputCitySearch').value = '';
+  document.getElementById('clearCityBtn').classList.add('hidden');
+  document.getElementById('cityDropdown').classList.add('hidden');
+  document.getElementById('inputLongitude').value = '';
+  document.getElementById('inputLatitude').value = '';
+  document.getElementById('inputTzOffset').value = '0';
+  document.getElementById('inputDst').checked = false;
+  APP_STATE.tzManuallySet = false;
+  document.getElementById('selectedLngInfo').textContent = 'Select a capital to match longitude & timezone';
+
+  setCalendarType('solar');
+  setLocationMode('capital');
+  setGender(null);
+  showFormError('');
+
+  APP_STATE.lastResult = null;
+  document.getElementById('exportContainer').classList.add('hidden');
+  document.getElementById('topActionBar').classList.add('hidden');
+  document.getElementById('emptyGuideHint').classList.remove('hidden');
+
+  document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('Form cleared—ready for a new chart');
+}
+
+window.addEventListener('DOMContentLoaded', initUI);
+</script>
+</body>
+</html>
